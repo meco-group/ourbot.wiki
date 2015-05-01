@@ -14,6 +14,7 @@ Open Odroid utility: `sudo odroid-utility.sh`
 ## Network configuration
 - Configure ethernet port for DHCP: `sudo nano /etc/network/interfaces.d/eth0`
 Write in this file
+
 ```
 auto eth0
 allow-hotplug eth0
