@@ -13,7 +13,7 @@ Open Odroid utility: `sudo odroid-utility.sh`
 
 ## Network configuration
 - Configure ethernet port for DHCP:
-`sudo nano /etc/network/interfaces.d/eth0'
+`sudo nano /etc/network/interfaces.d/eth0`
 Write in this file
 ```
 auto eth0
@@ -21,7 +21,7 @@ allow-hotplug eth0
 iface eth0 inet dhcp
 ```
 - Configure wlan with static IP and automatic ad-hoc network creation/connection
-`sudo nano /etc/network/interfaces.d/wlan2'
+`sudo nano /etc/network/interfaces.d/wlan2`
 Write in this file
 ```
 auto wlan2
