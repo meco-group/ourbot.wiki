@@ -22,7 +22,7 @@ iface eth0 inet dhcp
 - Configure wlan with static IP and automatic ad-hoc network creation/connection: `sudo nano /etc/network/interfaces.d/wlan2`
 Write in this file
 ```
-auto wlan2
+auto wlan2 \\
 allow-hotplug wlan2
 iface wlan2 inet static
    address 192.168.1.100
