@@ -12,24 +12,17 @@ Open Odroid utility: `sudo odroid-utility.sh`
 - 'Change hostname': Changed it to 'dave'
 
 ## Network configuration
-- Configure ethernet port for DHCP: `sudo nano /etc/network/interfaces.d/eth0`
-Write in this file
+- Configure ethernet port for DHCP and provide wireless port with static ip to connect to infrastructure network (provided by external router):  `sudo nano /etc/network/interfaces`.
+Write in this file:
 
 ```
 auto eth0
-allow-hotplug eth0
 iface eth0 inet dhcp
-```
-- Configure wlan with static IP and automatic ad-hoc network creation/connection: `sudo nano /etc/network/interfaces.d/wlan2`
-Write in this file
 
-```
 auto wlan2
-allow-hotplug wlan2
 iface wlan2 inet static
-   address 192.168.1.100
+   address 192.168.0.2
    netmask 255.255.255.0
-   wireless-mode ad-hoc
+   gateway 192.168.0.1
    wireless-essid ourbot
-   wireless-key abc123
 ```
