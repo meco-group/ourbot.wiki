@@ -8,3 +8,6 @@ Odroid is configurated to receive an IP-address via DHCP. Connect your PC and th
 Connect with the Odroid via ssh: `ssh odroid@192.168.0.100` (replace with Odroid's IP). The standard ssh password for Odroid is odroid.
 ### First configurations
 Open Odroid utility: `sudo odroid-utility.sh`
+- Extend the root partition: The root partition is only 4.9GB with 313MB available (run `df -h`). In order to extend it to our full 32GB, select 'Resize your root partition'. After this you should reboot the Odroid. 
+- 'Change hostname': Changed it to 'dave'
+
