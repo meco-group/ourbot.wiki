@@ -12,7 +12,7 @@ Open Odroid utility: `sudo odroid-utility.sh`
 - 'Change hostname': Changed it to 'dave'
 
 ## Network configuration
-- Configure ethernet port for DHCP and provide wireless port with static ip to connect to infrastructure network (provided by external router):  `sudo nano /etc/network/interfaces`.
+Configure ethernet port for DHCP and provide wireless port with static ip and to set up an ad-hoc network:  `sudo nano /etc/network/interfaces`.
 Write in this file:
 
 ```
@@ -23,6 +23,8 @@ auto wlan2
 iface wlan2 inet static
    address 192.168.0.2
    netmask 255.255.255.0
-   gateway 192.168.0.1
+   wireless-channel 1
    wireless-essid ourbot
+   wireless-mode ad-hoc
 ```
+If you want to provide the Odroid with a temporary internet connection (eg. in order to download software), connect the Odroid via ethernet cable to a PC. On the PC, configure the ethernet port to share its internet connection to devices connected to this port (in Ubuntu: go to network manager, and select 'Options' for Wired Connection. Go to tab 'IPv4 Settings' and select Method:'Shared to other computers'. Now, your PC will function as a NAT router with DHCP: the Odroid gets an IP address of the PC (+gateway = ethernet port of the PC) and can connect to the internet through the PC. Search the IP it retrieves via `nmap` and you can `ssh` into it and download the stuff you want.
