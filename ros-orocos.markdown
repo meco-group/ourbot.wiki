@@ -15,22 +15,24 @@ Installation
 
 `sudo apt-get install ros-indigo-ros-base`
 
-d) Initialize rosdep
+Initialize rosdep
 
-sudo rosdep init
-rosdep update
+`sudo rosdep init`
 
-e) Environment setup
+`rosdep update`
+
+Environment setup
 (Add ROS environment variables automatically to your bash session every time a new shell is launched)
 
-echo "source /opt/ros/indigo/setup.bash" >> ~/.bashrc
-source ~/.bashrc
+`echo "source /opt/ros/indigo/setup.bash" >> ~/.bashrc`
+
+`source ~/.bashrc`
 
 If you just want to change the environment of your current shell, you can type: 
 
-source /opt/ros/indigo/setup.bash
+`source /opt/ros/indigo/setup.bash`
 
-f) Getting rosinstall
+Getting rosinstall
 (rosinstall is a frequently used command-line tool in ROS that is distributed separately. It enables you to easily download many source trees for ROS packages with one command.)
 
-sudo apt-get install python-rosinstall
+`sudo apt-get install python-rosinstall`
