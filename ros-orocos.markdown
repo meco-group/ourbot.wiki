@@ -53,7 +53,7 @@ If you just want to change the environment of your current shell, you can type:
 
 ## Additional configurations
 
-Create a symbolic link between /opt/ros/indigo/share/ocl/bin and /opt/ros/indigo/bin (due to a known error in ROS?? found this here: http://www.orocos.org/forum/orocos/orocos-users/failure-deploy-helloworld-example-component-builders-manual)
+Create a symbolic link between /opt/ros/indigo/share/ocl/bin and /opt/ros/indigo/bin (due to a known error in ROS?? found this [here](http://www.orocos.org/forum/orocos/orocos-users/failure-deploy-helloworld-example-component-builders-manual).
 
 `sudo ln -s /opt/ros/indigo/bin /opt/ros/indigo/share/ocl/bin`
 
