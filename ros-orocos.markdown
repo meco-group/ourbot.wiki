@@ -62,6 +62,7 @@ Create a symbolic link between /opt/ros/indigo/share/ocl/bin and /opt/ros/indigo
 - Create your ROS workspace (you may replace 'orocos' with a directory name of your choice)
 
 `rosws init ~/orocos ​/opt/ros/indigo` 
+(if this does not work, `cd /opt/ros/indigo` and `rosws init ~/orocos`
 
 - Create ROS package for 'HelloWorld' orocos component
 
