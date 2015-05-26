@@ -99,9 +99,7 @@ This should look as:
 
 `make`
 
-I encountered problems while making the component. I followed the instructions [her](http://www.orocos.org/forum/orocos/orocos-users/result-orocreate-pkg-failed-compile) and opened CMakeLists.txt and commented the line `orocos_typegen_headers(include/HelloWorld/HelloWorld-types.hpp)`
-
-(Not sure if `make install` is necessary for ROS users as us)
+I encountered problems while making the component. I followed the instructions [here](http://www.orocos.org/forum/orocos/orocos-users/result-orocreate-pkg-failed-compile) and opened CMakeLists.txt and commented the line `orocos_typegen_headers(include/HelloWorld/HelloWorld-types.hpp)`
 
 - Create deployer script
 Create 'helloworld.ops' Orocos Program Script :
@@ -109,7 +107,7 @@ Create 'helloworld.ops' Orocos Program Script :
 ```
 require("print")			//for print.ln
 import("rtt_ros")			//Tells that apart from RTT_COMPONENT_PATH, orocos looks at ROS_PACKAGE_PATH
-ros.import("HelloWorld")			//Import ROS package
+ros.import("HelloWorld")		//Import ROS package
 
 print.ln("Script imported HelloWorld package:")
 displayComponentTypes() 		// Function of the DeploymentComponent
