@@ -28,9 +28,3 @@ iface wlan2 inet static
    wireless-mode ad-hoc
 ```
 If you want to provide the Odroid with a temporary internet connection (eg. in order to download software), connect the Odroid via ethernet cable to a PC. On the PC, configure the ethernet port to share its internet connection to devices connected to this port (in Ubuntu: go to network manager, and select 'Options' for Wired Connection. Go to tab 'IPv4 Settings' and select Method:'Shared to other computers'. Now, your PC will function as a NAT router with DHCP: the Odroid gets an IP address of the PC (+gateway = ethernet port of the PC) and can connect to the internet through the PC. Search the IP it retrieves via `nmap` and you can `ssh` into it and download the stuff you want.
-
-## Installed software
-### Casadi
-Followed instructions [here](https://github.com/casadi/casadi/wiki/InstallationLinux). Installed Casadi with Ipopt and HSL linear solver.
-### ROS & Orocos
-Instruction on installation and first configurations, and workflow are written down [here](ros-orocos)
