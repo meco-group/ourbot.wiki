@@ -147,7 +147,8 @@ Replace workspaceName with the name of your choice.
   };
   #endif
 ```
-    sender-component.cpp:
+   sender-component.cpp:
+
 ```cpp
   #include "sender-component.hpp"
   #include <rtt/Component.hpp>
@@ -186,7 +187,8 @@ Replace workspaceName with the name of your choice.
   ORO_CREATE_COMPONENT(Sender)   
 ```
 
-Make the script to execute the send-receive application:
+- Make the .ops script to execute the send-receive application:
+```cpp
   import("rtt_ros")
   ros.import("sender")
   ros.import("receiver")
@@ -203,10 +205,12 @@ Make the script to execute the send-receive application:
   the_sender.configure() //configure the sender (= make perdiodical)
   the_sender.start()     //start components
   the_receiver.start()
-
+```
   
-Note: 
+- Note: 
+
 You have two options, or you read in the inPort in a synchronous way:
+```cpp
   bool Receiver::configureHook(){
   std::cout << "Receiver configured !" <<std::endl;
   return this->setPeriod(2);
@@ -221,18 +225,20 @@ You have two options, or you read in the inPort in a synchronous way:
     the_sender.start()
     the_receiver.configure()
     the_receiver.start()
+```
 
 Or you read in the evPort = asynchronous:
-
+```cpp
   In updateHook(): 
      evPort.read(result);
      std::cout << "I received: "<<result <<std::endl;
   in sendReceive.ops: 
      connect("the_sender.outPort", "the_receiver.evPort", cp);
-
-Watch out: there is a difference between the creation of an input or output port and an eventport:
+```
+- Note: there is a difference between the creation of an input or output port and an eventport:
+```cpp
   this->ports()->addPort("inPort", inPort);
   this->ports()->addEventPort("evPort", evPort);
-
+```
 
 
