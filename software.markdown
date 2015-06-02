@@ -23,6 +23,8 @@ A brief introduction to Orocos can be found [here](http://people.mech.kuleuven.b
 
 If you are looking for examples, [this page](http://www.orocos.org/wiki/rtt/examples-and-tutorials) contains example code for the RTT.
 
+## Examples
+
 ### HelloWorld example
 
 Move to here, instead of in ROS & Orocos installation?
