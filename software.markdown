@@ -38,7 +38,8 @@ Workflow:
 	sudo make install
 	deployer
 	import("newComponent")
-	loadComponent("comp","NewComponent") #makes a new component 'comp' of type newComponent
+        #make a new component 'comp' of type newComponent
+	loadComponent("comp","NewComponent") 
 ```
 
 ### Send-Receive example
