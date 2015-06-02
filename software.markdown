@@ -27,6 +27,6 @@ If you are looking for examples, [this page](http://www.orocos.org/wiki/rtt/exam
 
 [HelloWorld example](helloworldEx)
 
-[Send-Receive example](sendreceiveEx)
+[Send-Receive example](send_receiveEx)
 
-[Send-Receive with CORBA example](sendreceivecorbaEx)
+[Send-Receive with CORBA example](send_receive_corbaEx)
