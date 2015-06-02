@@ -188,6 +188,7 @@ Replace workspaceName with the name of your choice.
 ```
 
 - Make the .ops script to execute the send-receive application:
+
 ```cpp
   import("rtt_ros")
   ros.import("sender")
@@ -210,6 +211,7 @@ Replace workspaceName with the name of your choice.
 - Note: 
 
 You have two options, or you read in the inPort in a synchronous way:
+
 ```cpp
   bool Receiver::configureHook(){
   std::cout << "Receiver configured !" <<std::endl;
@@ -235,10 +237,14 @@ Or you read in the evPort = asynchronous:
   in sendReceive.ops: 
      connect("the_sender.outPort", "the_receiver.evPort", cp);
 ```
+
 - Note: there is a difference between the creation of an input or output port and an eventport:
+
 ```cpp
+
   this->ports()->addPort("inPort", inPort);
   this->ports()->addEventPort("evPort", evPort);
+
 ```
 
 
