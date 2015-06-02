@@ -53,7 +53,8 @@ Replace workspaceName with the name of your choice.
 
 - Edit the empty component's code:   
 
-    --receiver-component.hpp = header files:
+    receiver-component.hpp = header files:
+```cpp
     #ifndef OROCOS_RECEIVER_COMPONENT_HPP
     #define OROCOS_RECEIVER_COMPONENT_HPP
 
@@ -75,8 +76,10 @@ Replace workspaceName with the name of your choice.
       void cleanupHook();
    };
    #endif
-
+```
   receiver-component.cpp = code itself
+
+```cpp 
   #include "receiver-component.hpp"
   #include <rtt/Component.hpp>
   #include <iostream>
@@ -115,9 +118,10 @@ Replace workspaceName with the name of your choice.
   }
 
   ORO_CREATE_COMPONENT(Receiver)  
+```
 
 For the sender:
-
+```cpp
   #ifndef OROCOS_SENDER_COMPONENT_HPP
   #define OROCOS_SENDER_COMPONENT_HPP
 
@@ -142,7 +146,8 @@ For the sender:
 
   };
   #endif
-
+```
+```cpp
   #include "sender-component.hpp"
   #include <rtt/Component.hpp>
   #include <iostream>
@@ -178,6 +183,7 @@ For the sender:
   }
 
   ORO_CREATE_COMPONENT(Sender)   
+```
 
 Make the script to execute the send-receive application:
   import("rtt_ros")
