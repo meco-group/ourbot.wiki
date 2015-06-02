@@ -25,3 +25,21 @@ If you are looking for examples, [this page](http://www.orocos.org/wiki/rtt/exam
 
 ### HelloWorld example
 
+Move to here, instead of in ROS & Orocos installation?
+
+### Basic component creation
+
+Workflow:
+	orocreate-pkg sender
+	cd sender
+	make
+	cd build
+	sudo make install
+	deployer
+	import("sender")
+	loadComponent("the_sender","Sender") #makes a new sender component of type Sender, called the_sender
+
+### Send-Receive example
+
+
+
