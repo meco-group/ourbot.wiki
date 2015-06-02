@@ -210,7 +210,7 @@ Replace workspaceName with the name of your choice.
   
 - Note: 
 
-You have two options, or you read in the inPort in a synchronous way:
+You have two options, or you read in the inPort = in a synchronous way:
 
 ```cpp
   bool Receiver::configureHook(){
@@ -238,7 +238,9 @@ Or you read in the evPort = asynchronous:
      connect("the_sender.outPort", "the_receiver.evPort", cp);
 ```
 
-- Note: there is a difference between the creation of an input or output port and an eventport:
+- Note: 
+
+There is a difference between the creation of an input or output port and an eventport:
 
 ```cpp
 
