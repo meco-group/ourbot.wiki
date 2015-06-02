@@ -31,14 +31,14 @@ Move to here, instead of in ROS & Orocos installation?
 
 Workflow:
 ```
-	orocreate-pkg sender
-	cd sender
+	orocreate-pkg newComponent
+	cd newComponent
 	make
 	cd build
 	sudo make install
 	deployer
-	import("sender")
-	loadComponent("the_sender","Sender") #makes a new sender component of type Sender, called the_sender
+	import("newComponent")
+	loadComponent("comp","NewComponent") #makes a new component 'comp' of type newComponent
 ```
 
 ### Send-Receive example
