@@ -120,7 +120,7 @@ Replace workspaceName with the name of your choice.
   ORO_CREATE_COMPONENT(Receiver)  
 ```
 
-For the sender:
+   sender-component.hpp = header files:
 ```cpp
   #ifndef OROCOS_SENDER_COMPONENT_HPP
   #define OROCOS_SENDER_COMPONENT_HPP
@@ -147,6 +147,7 @@ For the sender:
   };
   #endif
 ```
+    sender-component.cpp:
 ```cpp
   #include "sender-component.hpp"
   #include <rtt/Component.hpp>
