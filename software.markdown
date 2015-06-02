@@ -25,7 +25,7 @@ If you are looking for examples, [this page](http://www.orocos.org/wiki/rtt/exam
 
 ## Examples
 
-### HelloWorld example
+[HelloWorld example](helloworldEx)
 
 - Create your ROS workspace (you may replace 'orocos' with a directory name of your choice)
 
