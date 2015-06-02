@@ -27,9 +27,6 @@ If you are looking for examples, [this page](http://www.orocos.org/wiki/rtt/exam
 
 ### HelloWorld example
 
-
-# HelloWorld for Orocos with ROS
-
 - Create your ROS workspace (you may replace 'orocos' with a directory name of your choice)
 
 `rosws init ~/orocos ​/opt/ros/indigo` 
