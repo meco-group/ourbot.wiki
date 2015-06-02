@@ -21,5 +21,7 @@ A brief introduction to Orocos can be found [here](http://people.mech.kuleuven.b
 
 [This page] (http://www.orocos.org/stable/documentation/rtt/v2.x/doc-xml/orocos-components-manual.html) contains a manual for component builders, including some simple examples.
 
-If you are looking for example files, [this page](http://www.orocos.org/wiki/rtt/examples-and-tutorials) contains examples of the RTT.
+If you are looking for examples, [this page](http://www.orocos.org/wiki/rtt/examples-and-tutorials) contains example code for the RTT.
+
+### HelloWorld example
 
