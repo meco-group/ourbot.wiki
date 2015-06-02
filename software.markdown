@@ -34,6 +34,7 @@ This example shows you how to make a simple sender and receiver.
 - Set up a ROS workspace:
 
 `rosws init ~/workspaceName ​/opt/ros/indigo (if this does not work, cd /opt/ros/indigo and rosws init ~/workspaceName)`
+
 Replace workspaceName with the name of your choice.
 
 - Make two new components in this workspace:
@@ -52,8 +53,7 @@ Replace workspaceName with the name of your choice.
 
 - Edit the empty component's code:   
 
-For the receiver: 
-    receiver-component.hpp = header files:
+    --receiver-component.hpp = header files:
     #ifndef OROCOS_RECEIVER_COMPONENT_HPP
     #define OROCOS_RECEIVER_COMPONENT_HPP
 
