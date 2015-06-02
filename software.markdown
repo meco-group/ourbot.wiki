@@ -30,7 +30,7 @@ Move to here, instead of in ROS & Orocos installation?
 ### Basic component creation
 
 Workflow:
-```
+```cpp
 	orocreate-pkg newComponent
 	cd newComponent
 	make
