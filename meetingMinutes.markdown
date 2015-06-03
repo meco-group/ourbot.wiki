@@ -12,7 +12,7 @@ Decided about platform size: 30x40cm
 
 **June 3**
 
-#### General:
+### General:
 
 We decided to make a mailing list, to centralize all information, and also to give access to students.
 
@@ -54,7 +54,7 @@ Contains the basis for trajectory generation for the robot e.g. motion planning 
 
 Maarten has made code to read out the encoders, to drive the motors,… We will use this code.
 
-- Conventions
+### Conventions
 
 We agreed on some programming conventions about giving names. 
 
@@ -65,7 +65,7 @@ local variables e.g. local_variable
 port variables e.g. _lidar_inport 
 port naming e.g. (“lidar_inport”, “command_inport”) 
 
-- **TODO:**
+### **TODO:**
  
 LUA: how does it work?
 
