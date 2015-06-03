@@ -7,3 +7,5 @@ This project is intended to build our own mobile platforms.
 [Software](software)
 
 [Configuration of the Odroid](odroid)
+
+[Meeting minutes](meetingMinutes)
