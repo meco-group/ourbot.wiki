@@ -12,7 +12,7 @@ Decided about platform size: 30x40cm
 
 **June 3**
 
-- General:
+#### General:
 
 We decided to make a mailing list, to centralize all information, and also to give access to students.
 
@@ -22,7 +22,7 @@ Teensy and LIDAR: both require communication via USB. This serial communication 
 
 The scheme on our blackboard describes the structure of the different components, and the links between them. 
 
-#### Coordinator: 
+- Coordinator: 
 
 Certainly required if there are several robots, will deploy every robot and bring him in the desired state. Will consist of a state machine which can deploy every robot. Some examples of required states: 
 identifier: which makes it easy to identify the system e.g. bypass the controller, apply a multisine to the system and log the data 
