@@ -22,7 +22,7 @@ Teensy and LIDAR: both require communication via USB. This serial communication 
 
 The scheme on our blackboard describes the structure of the different components, and the links between them. 
 
-  * Coordinator: 
+#### Coordinator: 
 
 Certainly required if there are several robots, will deploy every robot and bring him in the desired state. Will consist of a state machine which can deploy every robot. Some examples of required states: 
 identifier: which makes it easy to identify the system e.g. bypass the controller, apply a multisine to the system and log the data 
@@ -31,7 +31,7 @@ controller: e.g. to apply a specific path to the robot
 
 Probably we will need LUA for this, see http://www.orocos.org/wiki/orocos/toolchain/luacookbook 
 
-  * Configurator: 
+* Configurator: 
 
 Contains the size of the robot, the calibration of the sensors,... 
 We will put this in a separate component instead of in the components of the sensors themselves such that it is easy to find this information and easy to adapt parameters for the whole system at once. 
