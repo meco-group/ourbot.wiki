@@ -18,7 +18,7 @@ We decided to make a mailing list, to centralize all information, and also to gi
 
 Teensy and LIDAR: both require communication via USB. This serial communication will need a certain protocol. We will use Mavlink for that, this makes it easy to just define a certain message based on an XML file. The predefined Mavlink library will take care of the low level generation/implementation. Encoding and decoding of messages takes place with predefined functions e.g. packing the serial data (= with the Mavlink protocol). This is easy to install, you just need to run a script mavGenerate.py which generates the required C-code for all your messages once. Of course if something changes to your messages you need to rerun this script.
 
-- Component structure:
+### Component structure:
 
 The scheme on our blackboard describes the structure of the different components, and the links between them. 
 
