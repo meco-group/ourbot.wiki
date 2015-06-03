@@ -1,6 +1,6 @@
 This page gives an overview of the discussions held and decisions made during the core team meetings.
 
-**April 10:**
+## April 10:
 
 Only pure C code runs on everything, that is why Lin only used C code for his mobile platforms.
 
