@@ -37,7 +37,9 @@ console2: flag = true
 console1: flag //now also returns true
 ```
 
-So the communication between two components, over CORBA works, but the CORBA NamingService doesn't... Since it was not created yet... We chose to use omniORB to create a NamingService.
+So the communication between two components, over CORBA works, but the CORBA NamingService doesn't... Since it was not created yet... 
+
+We chose to use omniORB to create a NamingService.
 
 ```cpp
 in console 1:
