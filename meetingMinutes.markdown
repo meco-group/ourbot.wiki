@@ -11,7 +11,6 @@ Only pure C code runs on everything, that is why Lin only used C code for his mo
 Decided about platform size: 30x40cm 
 
 **June 3**
-
 ### General:
 
 We decided to make a mailing list, to centralize all information, and also to give access to students.
@@ -74,5 +73,7 @@ CORBA with TAO or omniorb: how does it work?
 Read Wannes software writing guidelines
 
 Find out if you only need the header file to interface Orocos components?
+
+Write all components (configurator, coordinator, controller, estimator, reference, teensy interface, lidar, ir sensors)
 
 
