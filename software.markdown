@@ -88,4 +88,4 @@ void MyExampleClass::setMyMemberVariable(int my_member_variable){ _my_member_var
 ```
 
 ## OROCOS ports
-Ports should be named after the data or event they carry and the type they are of. Examples hereof are _lidar_raw_data_inport, _analog_sensor_outport, _init_evport, ... . The port's name should comply with the variable name, i.e. _lidar_raw_data_inport should carry "lidar_raw_data_inport" as its name.
+Ports should be named after the data or event they carry and the type they are of. Examples hereof are \_lidar\_raw\_data\_inport, _analog_sensor_outport, _init_evport, ... . The port's name should comply with the variable name, i.e. _lidar_raw_data_inport should carry "lidar_raw_data_inport" as its name.
