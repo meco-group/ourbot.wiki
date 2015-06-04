@@ -76,4 +76,6 @@ Find out if you only need the header file to interface Orocos components?
 
 Write all components (configurator, coordinator, controller, estimator, reference, teensy interface, lidar, ir sensors)
 
+Discuss with Joris and Niels how CasADi and parametric optimization problems should be handled in our setup, via C?
+
 
