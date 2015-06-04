@@ -39,8 +39,6 @@ console1: flag //now also returns true
 
 So the communication between two components, over CORBA works, but the CORBA NamingService doesn't... Since it was not created yet... Let's create one!
 
-## Basic example 2
-
 We chose to use omniORB to create a NamingService.
 
 ```cpp
@@ -61,6 +59,8 @@ sudo netstat -tl
 You should see a service with port nr 2809, but it can take some time to get the full output.
 
 **Note:** sometimes the naming service stops automatically? Normally the process keeps continuing, although it says something about NameSpace stopping...
+
+## Basic example 2
 
 Add lines to config file on both machines (which is two times the notebook here, so in fact: "in both terminals"):
 
