@@ -116,6 +116,8 @@ Terminal notebook:
 loadComponent("A","CORBA") //load component A over CORBA
 ```
 
+**Note:** Use your notebook's IP in the ad-hoc network of the Odroid, NOT the normal IP adress!
+
 ## Some used sources
 
 http://www.orocos.org/stable/documentation/rtt/v2.x/doc-xml/orocos-components-manual.html#orocos-corba
