@@ -20,7 +20,7 @@ port number). Unfortunately, it seems neither TAO nor Omniorb get this right
 automatically. It's probably the largest frustration Orocos+CORBA users are
 experiencing. We chose to use omniORB to create a NamingService.
 
-## Basic example 1:
+## Basic example 1
 
 To test your installation example described here is really useful: http://www.orocos.org/forum/orocos/orocos-users/corba-example-and-omniorb4 
 
