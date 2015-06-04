@@ -11,7 +11,8 @@ There are two ways to define a naming service:
 
 - omniORB --> is installed with ROS see: http://orocos.org/wiki/rtt/frequently-asked-questions-faq/using-corba
 
-Note:
+**Note:**
+
 In principle, the 'only' difference between omniorb and TAO is the 'networking'
 setup of your system: The setup of the naming service is different and the
 definition of endpoints (= where an orocos app listens to: network interface +
@@ -19,11 +20,11 @@ port number). Unfortunately, it seems neither TAO nor Omniorb get this right
 automatically. It's probably the largest frustration Orocos+CORBA users are
 experiencing.
 
-
-Basic example 1:
+## Basic example 1:
 
 To test your installation example described here is really useful: http://www.orocos.org/forum/orocos/orocos-users/corba-example-and-omniorb4 
 
+```cpp
 console 1:
 deployer-corba-gnulinux
 (will print IOR:0000etc. copy this complete "IOR:0000etc.")
@@ -35,7 +36,7 @@ console1: make a component: loadComponent("A" , "OCL::HelloWorld")
 console2: cd A --> you can also see the component here
 console2: flag = true
 console1: flag --> now also returns true
-
+```
 
 
 server("MyComponent",true) // make MyComponent a CORBA server, and
