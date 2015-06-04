@@ -70,7 +70,7 @@ sudo gedit /etc/omniorb.cfg
 endPoint = giop:tcp:10.33.173.229:                        //tell omniORB what endpoint CORBA objects created on that machine should listen on
 NameService=corbaloc:iiop:10.33.173.229:2809/NameService  //http://www.ciaranmchale.com/corba-explained-simply/the-corbaloc-and-corbaname-urls.html
 
-Alternatively you can put: this last line also in the deployer command e.g.: deployer-corba-gnulinux -s run-client.ops -- \ -ORBInitRef NameService=corbaloc:iiop:192.168.0.20:2809/NameService
+//Alternatively you can put: this last line also in the deployer command e.g.: deployer-corba-gnulinux -s run-client.ops -- \ -ORBInitRef NameService=corbaloc:iiop:192.168.0.20:2809/NameService
 
 terminal1:
 sudo omniNames -start & //start a naming service, using omniORB
