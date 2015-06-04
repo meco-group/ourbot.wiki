@@ -1,7 +1,7 @@
 # OurBot Project
 
 This project is intended to build our own mobile platforms.
-For support, subscribe to our mailinlist [here](http://lists.mech.kuleuven.be/mailman/listinfo/ourbot):ourBot@lists.mech.kuleuven.be
+For support, subscribe to our mailinlist [here](http://lists.mech.kuleuven.be/mailman/listinfo/ourbot): ourBot@lists.mech.kuleuven.be
 
 [Hardware](hardware)
 
