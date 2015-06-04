@@ -31,10 +31,10 @@ console 2:
 ctaskbrowser-gnulinux IOR:0000etc.
 // Now you can test that we can access the first terminal from the second one e.g. type in console 2: AutoUnload = true (first this was false) ; type in console 1: AutoUnload (gives true)
 
-console1: make a component: loadComponent("A" , "OCL::HelloWorld") 
-console2: cd A --> you can also see the component here
+console1: loadComponent("A" , "OCL::HelloWorld") //make a component
+console2: cd A //you can also see the component here
 console2: flag = true
-console1: flag --> now also returns true
+console1: flag //now also returns true
 ```
 
 
