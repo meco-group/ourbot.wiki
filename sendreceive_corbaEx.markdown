@@ -1,4 +1,4 @@
-Distributing Orocos Components with CORBA:
+Distributing Orocos Components with CORBA
 =========================================
 
 This transport allows Orocos components to live in separate processes, distributed over a network and still communicate with each other e.g. when one process runs on a notebook and the other on the Odroid.
@@ -6,8 +6,10 @@ This transport allows Orocos components to live in separate processes, distribut
 In order to distribute Orocos components over a network, your computers must be setup correctly for using Corba. This requires the use of a naming service. Orocos uses the CORBA Naming Service such that components can find each other on the same or different networked stations. 
 
 There are two ways to define a naming service: 
-TAO --> need to install it first via sudo aptitute etc. as given in the orocos user manual, see: http://orocos.org/wiki/rtt/frequently-asked-questions-faq/using-corba
-omniORB --> is installed with ROS see: http://orocos.org/wiki/rtt/frequently-asked-questions-faq/using-corba
+
+- TAO --> need to install it first via sudo aptitute etc. as given in the orocos user manual, see: http://orocos.org/wiki/rtt/frequently-asked-questions-faq/using-corba
+
+- omniORB --> is installed with ROS see: http://orocos.org/wiki/rtt/frequently-asked-questions-faq/using-corba
 
 Note:
 In principle, the 'only' difference between omniorb and TAO is the 'networking'
