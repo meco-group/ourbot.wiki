@@ -18,7 +18,7 @@ setup of your system: The setup of the naming service is different and the
 definition of endpoints (= where an orocos app listens to: network interface +
 port number). Unfortunately, it seems neither TAO nor Omniorb get this right
 automatically. It's probably the largest frustration Orocos+CORBA users are
-experiencing.
+experiencing. We chose to use omniORB to create a NamingService.
 
 ## Basic example 1:
 
@@ -37,31 +37,32 @@ console2: flag = true
 console1: flag //now also returns true
 ```
 
+So the communication between two components, over CORBA works, but the CORBA NamingService doesn't... Since it was not created yet... We chose to use omniORB to create a NamingService.
 
-server("MyComponent",true) // make MyComponent a CORBA server, and
-                           // register it with the Naming Service ('true')
-
-
-So the communication between two components, over CORBA works, but the CORBA NamingService doesn't... Since it was not created yet... We chose to use omniORB to create a NamingService:
-
+```cpp
 in console 1:
 sudo omniNames -start &
+```
 
-Note: you only need one naming service!
-Note: if this gives an error of a certain .log file: delete this file and the .bak file with same name and retry.
-Note: if this gives an other error (~ omniNames already running), kill process (eg with htop...), or just neglect it
+**Note:** you only need one naming service!
+
+**Note:** if this gives an error of a certain .log file: delete this file and the .bak file with same name and retry.
+
+**Note:** if this gives an other error (~ omniNames already running), kill process (eg with htop...), or just neglect it
 
 Test if your naming service runs:
-
+```cpp
 sudo netstat -tl 
-
+```
 You should see a service with port nr 2809, but it can take some time to get the full output.
 
-Note: sometimes the naming service stops automatically? Normally the process keeps continuing, although it says something about NameSpace stopping...
+**Note:** sometimes the naming service stops automatically? Normally the process keeps continuing, although it says something about NameSpace stopping...
 
+## Basic example 2
 
-Basic example 2:
-Add lines to config file on both machines (which is two times the notebook here --> "in both terminals"):
+Add lines to config file on both machines (which is two times the notebook here, so in fact: "in both terminals"):
+
+```cpp
 sudo gedit /etc/omniorb.cfg
                                                           //with 10.33.173.229 the machine's IP
 endPoint = giop:tcp:10.33.173.229:                        //tell omniORB what endpoint CORBA objects created on that machine should listen on
@@ -76,15 +77,16 @@ deployer-corba-gnulinux
 terminal2:
 deployer-corba-gnulinux
 loadComponent("A","OCL::HelloWorld")
-server("A","true") //make a CORBA server of the component, this step is necessary!
+server("A","true")         // make MyComponent a CORBA server, and
+                           // register it with the Naming Service ('true')
 
 terminal1:
 loadComponent("A","CORBA") //load A over CORBA
+```
 
+## Example: communicating between the Odroid and the notebook
 
-Example: communicating between the Odroid and the notebook
-
-
+```cpp
 Notebook:
 sudo gedit /etc/omniorb.cfg
 Add lines:                                               //with 192.168.0.21 the machine's IP in the ad-hoc network of the notebook
@@ -110,12 +112,20 @@ server("A","true") //make a CORBA server of the component, this turns out to be 
 
 Terminal notebook:
 loadComponent("A","CORBA") //load component A over CORBA
+```
 
-Some used sources:
+## Some used sources
+
 http://www.orocos.org/stable/documentation/rtt/v2.x/doc-xml/orocos-components-manual.html#orocos-corba
+
 http://www.orocos.org/forum/orocos/orocos-users/corba-example-and-omniorb4
+
 http://orocos.org/wiki/rtt/frequently-asked-questions-faq/using-corba
+
 http://www.orocos.org/forum/orocos/orocos-users/orocos-rtt-ros-installation
+
 http://www.orocos.org/forum/orocos/orocos-users/ctaskcontext-name-could-not-find-corba-naming-service-orogen-example
+
 http://www.orocos.org/book/export/html/1362
+
 http://www.orocos.org/forum/orocos/orocos-users/ctaskcontext-name-could-not-find-corba-naming-service-orogen-example
