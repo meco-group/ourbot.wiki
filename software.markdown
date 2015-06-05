@@ -32,11 +32,25 @@ Examples
 # 3. Coding style
 
 ## 3.1. Files
-Files should be named after the class they implement, fully in lower case, e.g sensor.h, imu.cpp, ... . Classes of which the name consists of 2 or more words should have file names with underscores to separate the words, e.g. analog\_sensor.h, spi\_driver.cpp, ... . 
+Files should be named after the class they implement, fully in lower case, e.g sensor.h, imu.cpp, ... . Classes of which the name consists of 2 or more words should have file names with underscores to separate the words, e.g. analog\_sensor.h, spi\_driver.cpp, ... .
+
+The .h header file should always be encapsulated by include guards. These should be written in capital letters  in conformity with the file name. Consider my_example_header.h:
+```C++
+#ifndef MY_EXAMPLE_HEADER_H
+#define MY_EXAMPLE_HEADER_H
+
+// my example header's body
+
+#endif //MY_EXAMPLE_HEADER_H
+```
+
 As from a readability point of view it is good practice to not overload the header file, use it only to declare the class and not to implement it. All implementation, i.e. members, constructors and functions should be implemented in the source files (.c/.cpp).
 
+
 ## 3.2. Classes
-Class names should be written down in CamelCasing, e.g. AnalogSensor, MotorDriver, SPIDriver, ... . Acces specification should be done as follows: private, protected, public. 
+Class names should be written down in CamelCasing, e.g. AnalogSensor, MotorDriver, SPIDriver, ... . If the class is meant to be abstract (one or more purely virtual methods are present), the class represents an interface and is not meant to be constructed. To clarify this by its name these classes should always end with Interface, e.g. ControllerInterface, SerialChannelInterface, ... . Of course, the header and source files should he named accordingly.
+
+Acces specification should be done as follows: private, protected, public. 
 Member variables should start with an \_ and be written fully in lower case. Multiple words should be separated by \_. Examples are _raw_data, _active, \_motor\_controllers[4], ... .
 Aim at maximum variable shielding by making all variables either private or protected and const if possible. Variables should be accessed via specific get and set methods.
 
