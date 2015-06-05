@@ -59,6 +59,8 @@ Methods designed to access member variables should start with a 'get', set metho
 
 Definition of a constructor setting local variables should include the member variable name without the underscore. Suppose we want to set the member variable \_my\_member\_variable, which should be initialized via the constructor. The constructor should look like this: 
 MyClass(my\_member\_variable) : \_my\_member\_variable(my\_member\_variable) {};
+Always keep in mind that it is better to initialize the class variables using the initializer list (as shown above) rather than assigning them in the constructor's body. Try to avoid the latter as much as possible. 
+From a hardware perspective, also avoid doing hardware initialization in the constructor body. Provide some sort of bool init() function which does this for you. This can be called in a later stage of your program. When using OROCOS, this init() function is of course the configureHook() of your component. When not using OROCOS (e.g. low level arduino/teensy code), provide an bool init() function.
 
 A class example:
 my_example_class.h
