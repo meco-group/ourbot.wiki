@@ -47,42 +47,42 @@ Definition of a constructor setting local variables should include the member va
 MyClass(my\_member\_variable) : \_my\_member\_variable(my\_member\_variable) {};
 
 A class example:
-my\_example\_class.h
+my_example_class.h
 ```C++
-#ifndef MY\_EXAMPLE\_CLASS\_H
-#define MY\_EXAMPLE\_CLASS\_H
+#ifndef MY_EXAMPLE_CLASS_H
+#define MY_EXAMPLE_CLASS_H
 
 class MyExampleClass
 {
 private:
-    const int \_my\_const\_member\_variable;
-    int \_my\_member\_variable;
+    const int _my_const_member_variable;
+    int _my_member_variable;
 
 public:
-    MyExampleClass(int my\_const\_member\_variable, int my\_member\_variable = 0);
+    MyExampleClass(int my_const_member_variable, int my_member_variable = 0);
 
     int getMyConstMemberVariable();
     int getMyMemberVariable();
 
-    void setMyMemberVariable(int my\_member\_variable);
+    void setMyMemberVariable(int my_member_variable);
 };
 
-#endif MY\_EXAMPLE\_CLASS\_H
+#endif MY_EXAMPLE_CLASS_H
 ```
-my\_example\_class.cpp
+my_example_class.cpp
 ```C++
-#include <my\_example\_class.h>
+#include <my_example_class.h>
 
-MyExampleClass::MyExampleClass(int my\_const\_member\_variable, int my\_member\_variable)
-    \_my\_const\_member\_variable(my\_const\_member\_variable),
-    \_my\_member\_variable(my\_member\_variable)
+MyExampleClass::MyExampleClass(int my_const_member_variable, int my_member_variable)
+    _my_const_member_variable(my_const_member_variable),
+    _my_member_variable(my_member_variable)
 {
     //do nothing
 }
 
-int MyExampleClass::getMyConstMemberVariable(){ return my\_const\_member\_variable; }
-int MyExampleClass::getMyMemberVariable(){ return my\_member\_variable; }
-void MyExampleClass::setMyMemberVariable(int my\_member\_variable){ \_my\_member\_variable = my\_member\_variable; }
+int MyExampleClass::getMyConstMemberVariable(){ return my_const_member_variable; }
+int MyExampleClass::getMyMemberVariable(){ return my_member_variable; }
+void MyExampleClass::setMyMemberVariable(int my_member_variable){ _my_member_variable = my_member_variable; }
 ```
 
 ## 3.3. OROCOS ports
