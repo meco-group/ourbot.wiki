@@ -16,7 +16,7 @@ There are two ways to define a naming service:
 In principle, the 'only' difference between omniorb and TAO is the 'networking'
 setup of your system: The setup of the naming service is different and the
 definition of endpoints (= where an orocos app listens to: network interface +
-port number). Unfortunately, it seems neither TAO nor Omniorb get this right
+port number). Unfortunately, it seems neither TAO nor omniORB get this right
 automatically. It's probably the largest frustration Orocos+CORBA users are
 experiencing. We chose to use omniORB to create a NamingService.
 
@@ -88,35 +88,31 @@ loadComponent("A","CORBA") //load A over CORBA
 
 ## Example: communicating between the Odroid and the notebook
 
+We choose one Odroid to setup the naming service. The notebook (and eventually other odroids) should refer to this one. Here how this is done:
+
 ```cpp
-Notebook:
+Notebook/other Ourbots:
 sudo gedit /etc/omniorb.cfg
 Add lines:                                               //with 192.168.0.21 the machine's IP in the ad-hoc network of the notebook
 endPoint = giop:tcp:192.168.0.21:                        //tell omniORB what endpoint CORBA objects created on that machine should listen on
-NameService=corbaloc:iiop:192.168.0.21:2809/NameService  //http://www.ciaranmchale.com/corba-explained-simply/the-corbaloc-and-corbaname-urls.html
+NameService=corbaloc:iiop:192.168.0.2:2809/NameService   //points to the Odroid, where the NameService is situated
+Change line DefaultInitRef = corbaloc:: to DefaultInitRef = corbaloc:iiop:192.168.0.2 //otherwise it sends to the localhost instead of to the notebook 
 
 Odroid:
 sudo nano /etc/omniorb.cfg
 Add lines:                                              //with 192.168.0.2 the Odroid IP
 endPoint = giop:tcp:192.168.0.2:                        //tell omniORB what endpoint CORBA objects created on that machine should listen on
-NameService=corbaloc:iiop:192.168.0.21:2809/NameService  //points to the notebook, where the NameService is situated
-Change line DefaultInitRef = corbaloc:: to DefaultInitRef = corbaloc:iiop:192.168.0.21 //otherwise the odroid sends to the localhost instead of to the notebook 
-
-
-Terminal notebook:
-sudo omniNames -start & //start a naming service, using omniORB, on the notebook. Remark: you need only one naming service to run!
-deployer-corba-gnulinux
+NameService=corbaloc:iiop:192.168.0.2:2809/NameService  //http://www.ciaranmchale.com/corba-explained-simply/the-corbaloc-and-corbaname-urls.html
 
 Terminal odroid:
+sudo omniNames -start & //start a naming service, using omniORB, on the notebook. Remark: you need only one naming service to run!
 deployer-corba-gnulinux
 loadComponent("A","OCL::HelloWorld")
 server("A","true") //make a CORBA server of the component, this turns out to be a necessary step
 
 Terminal notebook:
+deployer-corba-gnulinux
 loadComponent("A","CORBA") //load component A over CORBA
-```
-
-**Note:** Use your notebook's IP in the ad-hoc network of the Odroid, NOT the normal IP adress!
 
 ## Some used sources
 
