@@ -17,7 +17,7 @@ The goal of the scripts is to make life easier and especially working with the O
 
 Still, some things should be done manually:
 - creating the folder structure on the Odroid: under `~/orocos/` the ROS workspace should be made. This folder containts the components (one folder per component)
-- creating the components: by hitting the command `rosrun ocl orocreate-pkg ComponentName` under `~/orocos/`. This creates the skeleton of the component and links everything to the installed ROS and Orocos files. Do not forget to comment the line concerning the typekits in `CMakeLists.txt` (see here[]). 
+- creating the components: by hitting the command `rosrun ocl orocreate-pkg ComponentName` under `~/orocos/`. This creates the skeleton of the component and links everything to the installed ROS and Orocos files. Do not forget to comment the line concerning the typekits in `CMakeLists.txt` (see [here](helloworldEx)). 
 
 ## The scripts
 
@@ -31,7 +31,7 @@ In order to build the components on Odroid side, use the argument "build"
 
 `./write2ourbot.sh build`
 
-### Create CORBA Name Service anddeploy all Ourbots
+### Create CORBA Name Service and deploy all Ourbots
 
 `./deployourbots.sh
 
