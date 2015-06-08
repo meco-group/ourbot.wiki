@@ -12,9 +12,23 @@ Open Odroid utility: `sudo odroid-utility.sh`
 - 'Change hostname': Changed it to 'dave'
 
 ## Network configuration
-Configure ethernet port for DHCP and provide wireless port with static ip and to set up an ad-hoc network:  `sudo nano /etc/network/interfaces`.
-Write in this file:
+The odroid network cards are configured as follows:
+- eth0: receives ip via DHCP
+- wlan2: has a static ip. Makes connection on wpa wireless network provided by router
+The network file (/etc/network/interfaces) looks as follows:
+```
+auto eth0
+iface eth0 inet dhcp
 
+auto wlan2
+iface wlan2 inet static
+   address 192.168.0.2
+   netmask 255.255.255.0
+   gateway 192.168.0.1
+   wpa-ssid ourbot
+   wpa-psk ourbotourbot
+```
+For ad-hoc wireless network (doesn't work that stable):
 ```
 auto eth0
 iface eth0 inet dhcp
