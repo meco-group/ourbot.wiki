@@ -3,7 +3,7 @@
 ## Before using the scripts
 
 ### Odroid side
-Before you can use the scripts, some configurations should be made on the Odroids. Because commands are sent over ssh, only standard environment variables are available (because you are using an non-interactive bash service). Therefore commands concerning ROS or Orocos are not found by default. Let's change this: open `/etc/ssh/sshd_config` on the Odroid and add following option: `PermitUserEnvironment yes`. Now ask for the environment variables, by calling `env`, and copy the whole list. Make a file `~/.ssh/environment` and past the list of environment variables there. Reboot the system. Now all environment variables are available for commands-over-ssh!
+Before you can use the scripts, some configurations should be made on the Odroids. Because commands are sent over ssh, only standard environment variables are available (because you are using an non-interactive bash service). Therefore commands concerning ROS or Orocos are not found by default. Let's change this: open `/etc/ssh/sshd_config` on the Odroid and add following option: `PermitUserEnvironment yes`. Now ask for the environment variables, by calling `env`, and copy the whole list. Make the file `~/.ssh/environment` and past the list of environment variables there. Reboot the system. Now all environment variables are available for commands-over-ssh!
 
 ### PC side
 The scripts depend on some non-standard applications. Install them as follows:
