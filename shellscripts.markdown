@@ -13,7 +13,7 @@ The scripts depend on some non-standard applications. Install them as follows:
 `sudo apt-get install screen`
 
 ## How to use the scripts
-The goal of the scripts is to make life easier and especially the work-flow off interacting with the Ourbot (which can take a representative part of your life).
+The goal of the scripts is to make life easier and especially working with the Ourbot (which can take a representative part of life).
 
 Still, some things should be done manually:
 - creating the folder structure on the Odroid: under `~/orocos/` the ROS workspace should be made. This folder containts the components (one folder per component)
