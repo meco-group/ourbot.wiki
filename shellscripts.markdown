@@ -7,6 +7,7 @@ Before you can use the scripts, some configurations should be made on the Odroid
 
 ### PC side
 The scripts depend on some non-standard applications. Install them as follows:
+
 `sudo apt-get install sshpass`
 
 `sudo apt-get install screen`
