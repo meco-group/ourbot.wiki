@@ -9,4 +9,6 @@ For support, subscribe to our mailinlist [here](http://lists.mech.kuleuven.be/ma
 
 [Configuration of the Odroid](odroid)
 
+[Usefull shell scripts](shellscripts)
+
 [Meeting minutes](meetingMinutes)
