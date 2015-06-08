@@ -16,6 +16,7 @@ The odroid network cards are configured as follows:
 - eth0: receives ip via DHCP
 - wlan2: has a static ip. Makes connection on wpa wireless network provided by router
 The network file (/etc/network/interfaces) looks as follows:
+
 ```
 auto eth0
 iface eth0 inet dhcp
@@ -28,7 +29,9 @@ iface wlan2 inet static
    wpa-ssid ourbot
    wpa-psk ourbotourbot
 ```
+
 For ad-hoc wireless network (doesn't work that stable):
+
 ```
 auto eth0
 iface eth0 inet dhcp
