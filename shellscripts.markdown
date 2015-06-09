@@ -1,4 +1,4 @@
-# Useful shell scripts
+# Awesome shell scripts
 
 ## Before using the scripts
 
