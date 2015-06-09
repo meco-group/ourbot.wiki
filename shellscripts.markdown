@@ -33,6 +33,6 @@ In order to build the components on Odroid side, use the argument "build"
 
 ### Create CORBA Name Service and deploy all Ourbots
 
-`./deployourbots.sh
+`./deployourbots.sh`
 
 This script creates a Name Service at one Ourbot and deploys all the Ourbots by calling its `run.ops` script. Adapt the variable HOSTS to a list of multiple ip's for multiple Odroids. Adapt the variable SERVER to set the ip address of the device which creates the Name Service.
