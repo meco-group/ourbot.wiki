@@ -9,3 +9,5 @@ void myFancyMethod(std::vector<double> const& abigvector){
   std::cout<<"First element is: " << abigvector[0] << std::endl;
 }
 ```
+
+Do not pass standard primitive C types (double, int, bool, char,...) by reference, but do this by value. Because dereferencing the reference will take more work than just copying the value!
