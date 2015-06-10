@@ -12,3 +12,5 @@ For support, subscribe to our mailinglist [here](http://lists.mech.kuleuven.be/m
 [Awesome shell scripts](shellscripts)
 
 [Meeting minutes](meetingMinutes)
+
+[Coding guidelines](coding_guidelines)
