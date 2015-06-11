@@ -10,5 +10,5 @@ Provides methods:
 int getPathLength()
 int getControlSampleRate()
 int getPathUpdSampleRate()
-getKinLimitations()
+std::vector<double> getKinLimitations() // {vmax, vmin, amax, amin}
 ```
