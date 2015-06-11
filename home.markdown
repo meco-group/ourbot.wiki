@@ -13,4 +13,4 @@ For support, subscribe to our mailinglist [here](http://lists.mech.kuleuven.be/m
 
 [Meeting minutes](meetingMinutes)
 
-[Coding guidelines](coding_guidelines)
+[Coding Tips & Tricks](coding_guidelines)
