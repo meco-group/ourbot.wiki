@@ -7,8 +7,45 @@ This page gives an overview of the functionality of the written Orocos Component
 Provides methods:
 
 ```C++
-int getPathLength()
-int getControlSampleRate()
-int getPathUpdSampleRate()
-std::vector<double> getKinLimitations() // {vmax, vmin, amax, amin}
+int getPathLength();
+int getControlSampleRate();
+int getPathUpdSampleRate();
+std::vector<double> getKinLimitations(); // {vmax, vmin, amax, amin}
 ```
+
+## ControllerInterface
+This component implements an interface for controllers. A controller implementation should inherit from the ControllerInterface class. The ControllerInterface component does the proper writing/reading to/from ports and makes everything available for the Child component via setters and getters (see further).
+
+Input ports:
+
+```C++
+_est_pose_inport   // Must be connected
+_ref_pose_inport   // Must be connected
+_ref_ffw_inport    // Can be connected
+
+Output ports:
+
+```C++
+_set_velocity_outport
+```
+
+Provides methods for Child component:
+
+```C++
+double getSampleRate();
+std::vector<double> getRefPose();
+std::vector<double> getRefFfw();
+std::vector<double> getEstPose();
+std::vector<double> getSetVelocity();
+void setSetVelocity(std::vector<double> const&);
+```
+
+Following methods must be overridden by Child component:
+
+```C++
+bool controlUpdate(); // executed in updateHook()
+bool initialize();    // executed in startHook()
+
+
+
+
