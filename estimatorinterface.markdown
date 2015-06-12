@@ -6,15 +6,17 @@ Input ports:
 ```C++
 _cal_lidar_distances_inport   // Must be connected
 _cal_lidar_angles_inport      // Must be connected
-_cal_enc_pose_inport          // Must be connected
-_cal_motor_current            // Must be connected
+_cal_ir_distances_inport      // Must be connected
+_cal_ir_angles_inport         // Must be connected
 _cal_imul_transacc_inport     // Must be connected
 _cal_imul_dorientation_inport // Must be connected
 _cal_imul_orientation_inport  // Must be connected
 _cal_imur_transacc_inport     // Must be connected
 _cal_imur_dorientation_inport // Must be connected
 _cal_imur_orientation_inport  // Must be connected
-_cal_ir_distances_inport      // Must be connected
+_cal_enc_pose_inport          // Must be connected
+_cal_motor_current            // Must be connected
+
 _cmd_velocity_inport          // Must be connected
 ```
 Output ports:
@@ -32,15 +34,15 @@ int getSampleRate();
 int getNrofIR();
 
 std::vector<std::vector<double>> getLidarData();    //contains 2 vectors: distances(0) and angles(1)
-std::vector<double> getEncPose();
-std::vector<double> getMotorCurrent();
+std::vector<std::vector<double>> getIRData();       //contains 2 vectors: distances(0) and angles(1)
 std::vector<double> getImuLTransAcc();
 double getImuLDOrientation();
 double getImuLOrientation();
 std::vector<double> getImuRTransAcc();
 double getImuRDOrientation();
 double getImuROrientation();
-std::vector<double> getIRDistances();
+std::vector<double> getEncPose();
+std::vector<double> getMotorCurrent();
 std::vector<double> getCmdVelocity();
 
 void setEstPose(std::vector<double> const&);
