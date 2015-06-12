@@ -14,7 +14,7 @@ std::vector<double> getKinLimitations(); // {vmax, vmin, amax, amin}
 ```
 
 ## ControllerInterface
-This component implements an interface for controllers. A controller implementation should inherit from the ControllerInterface class. The ControllerInterface component does the proper writing/reading to/from ports and makes everything available for the Child component via setters and getters (see further).
+This component implements an interface for controllers. A controller implementation should inherit from the ControllerInterface class. The ControllerInterface component does the proper writing/reading to/from ports and makes everything available for the Child component via setters and getters (see further). Note: if input ports are not connected (which can be connected), zeros are presumed for its value.
 
 Input ports:
 
@@ -89,3 +89,86 @@ bool initialize();    // executed in startHook()
 ```
 
 Constructor has an extra argument: `int com_size` (the length of communication signals between the distributed controllers)
+
+## PathGeneratorInterface
+
+This component implements an interface for path generators. A path generator implementation should inherit from the PathGeneratorInterface class. The PathGeneratorInterface component does the proper writing/reading to/from ports and makes everything available for the Child component via setters and getters (see further). Note: if input ports are not connected (which can be connected), zeros are presumed for its value.
+
+Input ports:
+
+```C++
+_est_pose_inport   // Can be connected
+```
+Output ports:
+
+```C++
+_ref_pose_path_outport_x
+_ref_pose_path_outport_y
+_ref_pose_path_outport_t
+_ref_ffw_path_outport_x
+_ref_ffw_path_outport_y
+_ref_ffw_path_outport_t
+```
+
+Provides following methods for Child component:
+
+```C++
+int getPathLength();
+int getControlSampleRate();
+int getPathUpdSampleRate();
+std::vector<double> getKinLimitations();
+std::vector<double> getEstPose();
+void setRefPosePath(std::vector<double> const&, std::vector<double> const&, std::vector<double> const&);
+void setRefFfwPath(std::vector<double> const&, std::vector<double> const&, std::vector<double> const&);
+```
+
+Following methods must be overridden by Child component:
+
+```C++
+bool pathUpdate();    // executed in updateHook()
+bool initialize();    // executed in startHook()
+```
+### DistributedPathGeneratorInterface
+
+This interface class inherits from PathGeneratorInterface.
+
+Input ports:
+
+```C++
+_est_poseA_inport      // Can be connected
+_est_poseB_inport      // Can be connected
+_ref_inA_inport_x      // Can be connected
+_ref_inA_inport_y      // Can be connected
+_ref_inA_inport_t      // Can be connected
+_ref_inB_inport_x      // Can be connected
+_ref_inB_inport_y      // Can be connected
+_ref_inB_inport_t      // Can be connected
+```
+Output ports:
+
+```C++
+_ref_relposeA_outport  // Can be connected
+_ref_relposeB_outport
+```
+
+Provides following methods for Child component:
+
+```C++
+std::vector<double> getEstPoseA();
+std::vector<double> getEstPoseB();
+std::vector<double> getRefInA_x();
+std::vector<double> getRefInA_y();
+std::vector<double> getRefInA_t();
+std::vector<double> getRefInB_x();
+std::vector<double> getRefInB_y();
+std::vector<double> getRefInB_t();
+void setRefRelPoseA(std::vector<double> const&, std::vector<double> const&, std::vector<double> const&);
+void setRefRelPoseB(std::vector<double> const&, std::vector<double> const&, std::vector<double> const&);
+```
+
+Following methods must be overridden by Child component:
+
+```C++
+bool pathUpdate();    // executed in updateHook()
+bool initialize();    // executed in startHook()
+```
