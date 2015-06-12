@@ -45,7 +45,7 @@ Following methods must be overridden by Child component:
 ```C++
 bool controlUpdate(); // executed in updateHook()
 bool initialize();    // executed in startHook()
-
+```
 ### DistributedControllerInterface
 
 This interface class inherits from ControllerInterface.
