@@ -25,6 +25,8 @@ Output ports:
 _est_pose_outport
 _est_velocity_outport
 _est_acceleration_outport
+_est_global_offset_outport
+_map_obstacles_outport
 ```
 
 Provides following methods for Child component:
@@ -33,6 +35,7 @@ Provides following methods for Child component:
 int getSampleRate();
 int getLidarDataLength();
 int getNrofIR();
+int getObsDataLength();
 
 std::vector<std::vector<double>> getLidarData();    //contains 2 vectors: distances(0) and angles(1)
 std::vector<std::vector<double>> getIRData();       //contains 2 vectors: distances(0) and angles(1)
@@ -49,6 +52,8 @@ std::vector<double> getCmdVelocity();
 void setEstPose(std::vector<double> const&);
 void setEstVelocity(std::vector<double> const&);
 void setEstAcceleration(std::vector<double> const&);
+void setEstGlobalOffset(std::vector<double> const&);
+void setObstalceData(std::vector<double> const&);
 ```
 
 Following methods must be overridden by Child component:
