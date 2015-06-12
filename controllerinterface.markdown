@@ -11,7 +11,7 @@ _ref_ffw_inport    // Can be connected
 Output ports:
 
 ```C++
-_set_velocity_outport
+_cmd_velocity_outport
 ```
 
 Provides following methods for Child component:
@@ -22,7 +22,7 @@ std::vector<double> getRefPose();
 std::vector<double> getRefFfw();
 std::vector<double> getEstPose();
 std::vector<double> getSetVelocity();
-void setSetVelocity(std::vector<double> const&);
+void setCmdVelocity(std::vector<double> const&);
 ```
 
 Following methods must be overridden by Child component:
