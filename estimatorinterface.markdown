@@ -31,6 +31,7 @@ Provides following methods for Child component:
 
 ```C++
 int getSampleRate();
+int getLidarDataLength();
 int getNrofIR();
 
 std::vector<std::vector<double>> getLidarData();    //contains 2 vectors: distances(0) and angles(1)
