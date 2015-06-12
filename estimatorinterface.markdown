@@ -57,7 +57,7 @@ bool initialize();    // executed in startHook()
 ```
 ### DistributedEstimatorInterface
 
-This interface class inherits from ControllerInterface.
+This interface class inherits from EstimatorInterface.
 
 Input ports:
 
