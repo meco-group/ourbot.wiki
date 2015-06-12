@@ -31,8 +31,7 @@ Provides following methods for Child component:
 int getSampleRate();
 int getNrofIR();
 
-std::vector<double> getLidarDistances();
-std::vector<double> getLidarAngles();
+std::vector<std::vector<double>> getLidarData();    //contains 2 vectors: distances(0) and angles(1)
 std::vector<double> getEncPose();
 std::vector<double> getMotorCurrent();
 std::vector<double> getImuLTransAcc();
