@@ -2,7 +2,7 @@
 
 This component implements an interface for path generators. A path generator implementation should inherit from the PathGeneratorInterface class. The PathGeneratorInterface component does the proper writing/reading to/from ports and makes everything available for the Child component via setters and getters (see further). Note: if input ports are not connected (which can be connected), zeros are presumed for its value.
 The path generator generates the path with respect to the initial (at time 0) frame of the robot (and not the world=map frame). Estimators and controllers are also estimating/controlling wrt to this frame. In this way it is prevented that there occur sudden jumps in the estimated pose (which should happen when doing everything in world frame) which will result in undesired controller behaviour. By doing everything relatively wrt to the initial robot frame, only the absolute desired target position and obstacle poses will change over the path updates. This is not a problem, because the path generator should recalculate a path which is smooth relatively to your current pose.
-The implementer of the path generator shouldn't bother about absolute/relative frames. Everything is implemented in the PathGeneratorInterface.
+The implementor of the path generator shouldn't bother about absolute/relative frames. Everything is implemented in the PathGeneratorInterface.
 
 Input ports:
 
