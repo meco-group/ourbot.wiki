@@ -2,7 +2,7 @@
 
 This page gives an overview of the functionality of the written Orocos Components.
 
-[Coordinator](coordinator)
+[Configurator](configurator)
 
 [ControllerInterface](controllerinterface)
 
