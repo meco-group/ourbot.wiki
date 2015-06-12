@@ -8,5 +8,5 @@ int getControlSampleRate();
 int getPathUpdSampleRate();
 std::vector<double> getKinLimitations(); // {vmax, vmin, amax, amin}
 int getNrofIR();
-getLidarDataLength();
+int getLidarDataLength();
 ```
