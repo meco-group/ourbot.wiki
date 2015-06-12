@@ -87,3 +87,4 @@ Following methods must be overridden by Child component:
 bool estimateUpdate(); // executed in updateHook()
 bool initialize();    // executed in startHook()
 ```
+Constructor has an extra argument: `int com_size` (the length of communication signals between the distributed estimators)
