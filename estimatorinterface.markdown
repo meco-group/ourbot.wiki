@@ -36,11 +36,11 @@ std::vector<double> getLidarAngles();
 std::vector<double> getEncPose();
 std::vector<double> getMotorCurrent();
 std::vector<double> getImuLTransAcc();
-std::vector<double> getImuLDOrientation();
-std::vector<double> getImuLOrientation();
+double getImuLDOrientation();
+double getImuLOrientation();
 std::vector<double> getImuRTransAcc();
-std::vector<double> getImuRDOrientation();
-std::vector<double> getImuROrientation();
+double getImuRDOrientation();
+double getImuROrientation();
 std::vector<double> getIRDistances();
 std::vector<double> getCmdVelocity();
 
