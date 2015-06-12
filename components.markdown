@@ -102,12 +102,12 @@ _est_pose_inport   // Can be connected
 Output ports:
 
 ```C++
-_ref_pose_path_outport_x
-_ref_pose_path_outport_y
-_ref_pose_path_outport_t
-_ref_ffw_path_outport_x
-_ref_ffw_path_outport_y
-_ref_ffw_path_outport_t
+_ref_pose_path_x_outport
+_ref_pose_path_y_outport
+_ref_pose_path_t_outport
+_ref_ffw_path_x_outport
+_ref_ffw_path_y_outport
+_ref_ffw_path_t_outport
 ```
 
 Provides following methods for Child component:
@@ -135,20 +135,20 @@ This interface class inherits from PathGeneratorInterface.
 Input ports:
 
 ```C++
-_est_poseA_inport      // Can be connected
-_est_poseB_inport      // Can be connected
-_ref_inA_inport_x      // Can be connected
-_ref_inA_inport_y      // Can be connected
-_ref_inA_inport_t      // Can be connected
-_ref_inB_inport_x      // Can be connected
-_ref_inB_inport_y      // Can be connected
-_ref_inB_inport_t      // Can be connected
+_est_poseA_inport           // Can be connected
+_est_poseB_inport           // Can be connected
+_ref_inA_path_x_inport      // Can be connected
+_ref_inA_path_y_inport      // Can be connected
+_ref_inA_path_t_inport      // Can be connected
+_ref_inB_path_x_inport      // Can be connected
+_ref_inB_path_y_inport      // Can be connected
+_ref_inB_path_t_inport      // Can be connected
 ```
 Output ports:
 
 ```C++
-_ref_relposeA_outport  // Can be connected
-_ref_relposeB_outport
+_ref_relposeA_path_outport  // Can be connected
+_ref_relposeB_path_outport
 ```
 
 Provides following methods for Child component:
@@ -156,14 +156,14 @@ Provides following methods for Child component:
 ```C++
 std::vector<double> getEstPoseA();
 std::vector<double> getEstPoseB();
-std::vector<double> getRefInA_x();
-std::vector<double> getRefInA_y();
-std::vector<double> getRefInA_t();
-std::vector<double> getRefInB_x();
-std::vector<double> getRefInB_y();
-std::vector<double> getRefInB_t();
-void setRefRelPoseA(std::vector<double> const&, std::vector<double> const&, std::vector<double> const&);
-void setRefRelPoseB(std::vector<double> const&, std::vector<double> const&, std::vector<double> const&);
+std::vector<double> getRefInAPath_x();
+std::vector<double> getRefInAPath_y();
+std::vector<double> getRefInAPath_t();
+std::vector<double> getRefInBPath_x();
+std::vector<double> getRefInBPath_y();
+std::vector<double> getRefInBPath_t();
+void setRefRelPoseAPath(std::vector<double> const&, std::vector<double> const&, std::vector<double> const&);
+void setRefRelPoseBPath(std::vector<double> const&, std::vector<double> const&, std::vector<double> const&);
 ```
 
 Following methods must be overridden by Child component:
