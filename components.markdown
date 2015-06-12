@@ -29,7 +29,7 @@ Output ports:
 _set_velocity_outport
 ```
 
-Provides methods for Child component:
+Provides following methods for Child component:
 
 ```C++
 double getSampleRate();
@@ -46,6 +46,44 @@ Following methods must be overridden by Child component:
 bool controlUpdate(); // executed in updateHook()
 bool initialize();    // executed in startHook()
 
+### DistributedControllerInterface
 
+This interface class inherits from ControllerInterface.
 
+Input ports:
 
+```C++
+_ref_relposeA_inport   // Must be connected
+_ref_relposeB_inport   // Must be connected
+_est_poseA_inport    // Can be connected
+_est_poseB_inport
+_com_inA_inport
+_com_inB_inport
+
+```
+Output ports:
+
+```C++
+_com_outA_outport
+_com_outB_outport
+```
+
+Provides following methods for Child component:
+
+```C++
+std::vector<double> getRefRelPoseA();
+std::vector<double> getRefRelPoseB();
+std::vector<double> getEstPoseA();
+std::vector<double> getEstPoseB();
+std::vector<double> getComInA();
+std::vector<double> getComInB();
+void setComOutA(std::vector<double> const&);
+void setComOutB(std::vector<double> const&);
+```
+
+Following methods must be overridden by Child component:
+
+```C++
+bool controlUpdate(); // executed in updateHook()
+bool initialize();    // executed in startHook()
+```
