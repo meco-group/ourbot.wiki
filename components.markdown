@@ -54,11 +54,11 @@ Input ports:
 
 ```C++
 _ref_relposeA_inport   // Must be connected
-_ref_relposeB_inport   // Must be connected
-_est_poseA_inport    // Can be connected
-_est_poseB_inport
-_com_inA_inport
-_com_inB_inport
+_ref_relposeB_inport   // Can be connected
+_est_poseA_inport      // Must be connected
+_est_poseB_inport      // Can be connected
+_com_inA_inport        // Can be connected
+_com_inB_inport        // Can be connected
 
 ```
 Output ports:
@@ -87,3 +87,5 @@ Following methods must be overridden by Child component:
 bool controlUpdate(); // executed in updateHook()
 bool initialize();    // executed in startHook()
 ```
+
+Constructor has an extra argument: `int com_size` (the length of communication signals between the distributed controllers)
