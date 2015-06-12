@@ -18,6 +18,14 @@ void myFancyMethod(std::vector<double> const& abigvector){
 
 Do not pass standard primitive C types (double, int, bool, char,...) by reference, but do this by value. Because dereferencing the reference will take more work than just copying the value!
 
+- If you use `std::vector<T>` it is a good attitude to reserve the desired of memory in advance. In this way, you prevent that (extra) memory is allocated at run-time (which takes some time). If you know the size at definition time, initialize it with a certain length (automatically it is initialized to zeros). If you don't know the size while defining the vector, you can use the `resize` command later.
+
+```C++
+std::vector<double> vector1(4) // defining a vector with size 4 and initializing it with 0.0's
+std::vector<double> vector2    // defining a vector
+vector2.resize(4)              // now memory for 4 doubles is provided and initialized with 0.0's
+```
+
 ## Coding style
 
 ### Files
