@@ -1,6 +1,6 @@
 ## Reference
 
-This component stores the reference and push it sample per sample to the controller, while it gets new reference paths from the PathGenerator. Note: if input ports are not connected, zeros are presumed for its value.
+This component stores the reference and pushes it sample per sample to the controller, while it gets new reference paths from the PathGenerator. Note: if input ports are not connected, zeros are presumed for its value.
 
 Input ports
 
