@@ -22,7 +22,7 @@ double _platform_width; //[m]
 double _wheel_radius; //[m]
 
 // Sensory properties
-double _teensy_usb_port_name;
+std::string _teensy_usb_port_name;
 double _teensy_usb_update_period;
 uint32_t _encoder_ticks_per_revolution; //[-]
 ```
