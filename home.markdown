@@ -16,3 +16,5 @@ For support, subscribe to our mailinglist [here](http://lists.mech.kuleuven.be/m
 [Coding Tips & Tricks](coding_guidelines)
 
 [Components](components)
+
+[Literature](literature)
