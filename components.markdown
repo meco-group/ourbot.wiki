@@ -2,6 +2,8 @@
 
 This page gives an overview of the functionality of the written Orocos Components.
 
+[Emperor](emperor)
+
 [Configurator](configurator)
 
 [ControllerInterface](controllerinterface)
