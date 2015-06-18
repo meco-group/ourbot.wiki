@@ -17,4 +17,4 @@ For support, subscribe to our mailinglist [here](http://lists.mech.kuleuven.be/m
 
 [Components](components)
 
-[Literature](literature)
+[Interesting links](literature)
