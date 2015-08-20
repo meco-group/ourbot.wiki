@@ -1,1 +1,3 @@
 This component is responsible for ....
+
+Contains: [IMU]
