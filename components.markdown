@@ -16,8 +16,6 @@ This page gives an overview of the functionality of the written Orocos Component
 
 [SPIMaster](spimaster)
 
-[IMU](imu)
-
 
 
 
