@@ -30,19 +30,31 @@ This is done based on the directory structure on the local PC (starting from loc
 Run ./write2ourbots.py --help for available options.
 
 Arguments:
+
   1: local root folder of orocos components
+
   2: remote root folder of orocos components
+
  if arguments are not provided, default values are used:
+
   1: current directory/orocos/ourbot
+
   2; /home/odroid/orocos
 
 Options:
+
   -b, --build: build all components
+
   -n, --buildnew: build new created components
+
   -l, --buildlist: list of components to build
+
   -u, --username: ssh username
+
   -p, --password: ssh password
+
   -c, --createcomponents: create missing components
+
 
 ### Create CORBA Name Service and deploy all Ourbots
 
