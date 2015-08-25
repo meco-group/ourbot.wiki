@@ -3,7 +3,7 @@
 ## Before using the scripts
 
 ### Odroid side
-Before you can use the scripts, some configurations should be made on the Odroids. Because commands are sent over ssh, only standard environment variables are available (because you are using an non-interactive bash service). Therefore commands concerning ROS or Orocos are not found by default. Let's change this: open `/etc/ssh/sshd_config` on the Odroid and add following option: `PermitUserEnvironment yes`. Now ask for the environment variables, by calling `env`, and copy the whole list. Make the file `~/.ssh/environment` and paste the list of environment variables there. Reboot the system. Now all environment variables are available for commands-over-ssh! 
+Before you can use the scripts, some configurations should be made on the Odroids. Because commands are sent over ssh, only standard environment variables are available (because you are using an non-interactive bash service). Therefore commands concerning ROS or Orocos are not found by default. Let's change this: open `/etc/ssh/sshd_config` on the Odroid and add following option: `PermitUserEnvironment yes`. Now ask for the environment variables, by calling `env`, and copy the whole list. Make the file `~/.ssh/environment` and paste the list of environment variables there. Reboot the system. Now all environment variables are available for commands-over-ssh! This should be done only once.
 
 ### PC side
 The scripts depend on some non-standard applications. Install them as follows:
@@ -23,13 +23,26 @@ Still, some things should be done manually:
 
 ### Remote copy and build
 
-`./write2ourbots.sh`
+`./write2ourbots.py`
 
-This script writes all modified source files from the PC to the Ourbots using the `rsync` command. Adapt the variable SOURCEDIR to the path where your ourbot components are written. Adapt the variable HOSTS to a list of multiple ip's for multiple Odroids.
+This script create new components on the ourbots, copies the source codes from PC and build the components.
+This is done based on the directory structure on the local PC (starting from local_root).
+Run ./write2ourbots.py --help for available options.
 
-In order to build the components on Odroid side, use the argument "build"
+Arguments:
+  1: local root folder of orocos components
+  2: remote root folder of orocos components
+ if arguments are not provided, default values are used:
+  1: current directory/orocos/ourbot
+  2; /home/odroid/orocos
 
-`./write2ourbot.sh build`
+Options:
+  -b, --build: build all components
+  -n, --buildnew: build new created components
+  -l, --buildlist: list of components to build
+  -u, --username: ssh username
+  -p, --password: ssh password
+  -c, --createcomponents: create missing components
 
 ### Create CORBA Name Service and deploy all Ourbots
 
