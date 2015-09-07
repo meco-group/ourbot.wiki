@@ -20,3 +20,5 @@ For support, subscribe to our mailinglist [here](http://lists.mech.kuleuven.be/m
 [Interesting links](literature)
 
 [Troubleshooting](troubleshooting)
+
+[Do's and dont's ] (dodont)
