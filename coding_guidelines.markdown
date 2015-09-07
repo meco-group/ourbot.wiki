@@ -2,8 +2,11 @@
 
 ## Coding tips
 - Looking for a good C++ tutorial? Visit www.learncpp.com
+
 - Using lua inside Orocos? Visit http://www.orocos.org/wiki/orocos/toolchain/luacookbook
+
 - In our code we often use `std::vector<T>`'s. This because it is a user-friendly way of defining dynamic array's and because it is supported by Orocos for real-time data transport. A good introduction/tutorial to `std::vector<T>` can be found [here](http://www.codeguru.com/cpp/cpp/cpp_mfc/stl/article.php/c4027/C-Tutorial-A-Beginners-Guide-to-stdvector-Part-1.htm).
+
 - Using inheritance in Orocos? To inherit from an Orocos component you need to make a library, by adding at the bottom of the .cpp file: ORO_CREATE_COMPONENT_LIBRARY() and ORO_LIST_COMPONENT_TYPE(MASTER_COMPONENT). This is instead of adding ORO_CREATE_COMPONENT(COMPONENTNAME). In the components which inherit you need to place ORO_LIST_COMPONENT_TYPE(COMPONENT_NAME) in the .cpp file.
 
 ## Coding guidelines
