@@ -2,6 +2,7 @@
 
 - Use jumper wires to measure voltage on pins indirectly. This lowers the risk of making a short circuit while measuring.
 - If a cable is disconnected use the wiring scheme to reconnect it at the right spot. Don't randomly put it back.
+- When using electronics always ensure that there is a good, firm contact between the components and the wires. E.g. solder pins to new components before testing.
 
 # Don't:
 
