@@ -1,6 +1,7 @@
 # Do:
 
 - Use jumper wires to measure voltage on pins indirectly. This lowers the risk of making a short circuit while measuring.
+- If a cable is disconnected use the wiring scheme to reconnect it at the right spot. Don't randomly put it back.
 
 # Don't:
 
