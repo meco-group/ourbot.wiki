@@ -100,7 +100,7 @@ GREF and DREF come from 3.3V IMU, but with 200 kOhm resistor in between. So ther
 From							To
 ----------------------------------
 5V(odroid)		VIN
-				3.3V			3.3V(3.3V breadboard)
+				3.3V			3.3V(split see below)
 GND(odroid)		GND
 D10(level)		SCL
 D8(level)		SDA
@@ -110,7 +110,9 @@ D9(level)		SDOG
 D9(level)		SDOXM
 ```
 Between level outputs and IMU inputs there are pull-up resistors. Values: 380 Ohm for CSG and CSXM, 1.8 kOhm for SCL, SDA and SDOG/SDOXM
-Wiring: level output --> resistor --> 3.3V
-                     --> IMU input
+
+Wiring: level output -> resistor -> 3.3V
+
+                     -> IMU input
 
 So there are two ways from the level output: immediately to the IMU input, or to the 3.3V via the pull-up resistor
