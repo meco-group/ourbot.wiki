@@ -90,7 +90,7 @@ Pin 15(odroid)	6			S4    									19			D4		CSXM(IMU)
 				8			S6    									17			D6
 				9			S7    									16			D7
 MOSI(odroid)	10			S8    									15			D8		SDA(IMU)
-MISO(odroid)	11			S9    			SDOXM(IMU)/SDOG(IMU)	14			D9		
+MISO(odroid)	11			S9    			SDOXM(IMU), SDOG(IMU)	14			D9		
 CLK(odroid) 	12			S10    									13			D10		SCL(IMU)
 ```
 GREF and DREF come from 3.3V IMU, but with 200 kOhm resistor in between. So there is one way from the GREF/DREF to the 3.3V, i.e. via the 200 kOhm resistor.
