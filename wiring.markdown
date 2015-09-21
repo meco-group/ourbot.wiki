@@ -25,7 +25,7 @@ Pin Number 	Net Name 	GPIO No 					Pin Number 	Net Name 	GPIO & Export No
 ```
 
 ### Level shifter
-
+```
 Pin Number  Name		Pin Number  Name      
 ----------------------------------------
 1			GND    		24			GREF
@@ -40,9 +40,9 @@ Pin Number  Name		Pin Number  Name
 10			S8    		15			D8
 11			S9    		14			D9
 12			S10    		13			D10
-
+```
 ### IMU
-
+```
 VIN
 3.3V
 GND
@@ -52,11 +52,11 @@ CSG
 CSXM
 SDOG
 SDOXM
-
+```
 ## Connections
 
 ### Odroid
-
+```
 From		Pin Number 	Net Name 	GPIO No		To			From	Pin Number 	Net Name 	GPIO & Export No 	To
 ------------------------------------------------------------------------------------------------------------------
 			1 			5V 						VIN(IMU)			2			GND 		
@@ -74,10 +74,10 @@ From		Pin Number 	Net Name 	GPIO No		To			From	Pin Number 	Net Name 	GPIO & Expo
 			25 						Soft I2C 						26 						24 	
 			27 						Soft I2C 	 					28 			GND 		
 			29 			1.8V		/ 			SREF(level)			30 			GND						GND(level), GND(IMU) 
-
+```
 
 ### Level shifter
-
+```
 From			Pin Number  Name	To		From					Pin Number  Name    To
 ------------------------------------------------------------------------------------------------
 GND(odroid)		1			GND    			3.3V(IMU)				24			GREF		
@@ -92,11 +92,11 @@ Pin 15(odroid)	6			S4    									19			D4		CSXM(IMU)
 MOSI(odroid)	10			S8    									15			D8		SDA(IMU)
 MISO(odroid)	11			S9    			SDOXM(IMU)/SDOG(IMU)	14			D9		
 CLK(odroid) 	12			S10    									13			D10		SCL(IMU)
-
+```
 GREF and DREF come from 3.3V IMU, but with 200 kOhm resistor in between. So there is one way from the GREF/DREF to the 3.3V, i.e. via the 200 kOhm resistor.
 
 ### IMU
-
+```
 From							To
 ----------------------------------
 5V(odroid)		VIN
@@ -108,7 +108,7 @@ D3(level)		CSG
 D4(level)		CSXM
 D9(level)		SDOG
 D9(level)		SDOXM
-
+```
 Between level outputs and IMU inputs there are pull-up resistors. Values: 380 Ohm for CSG and CSXM, 1.8 kOhm for SCL, SDA and SDOG/SDOXM
 Wiring: level output --> resistor --> 3.3V
                      --> IMU input
