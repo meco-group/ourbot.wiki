@@ -3,7 +3,7 @@
 ## Components:
 
 ### Odroid:
-
+`
 Pin Number 	Net Name 	GPIO No 					Pin Number 	Net Name 	GPIO & Export No 
 --------------------------------------------------------------------------------------------
 1 			5V 										2			GND 		
@@ -21,7 +21,7 @@ Pin Number 	Net Name 	GPIO No 					Pin Number 	Net Name 	GPIO & Export No
 25 			XE.INT15 	GPX1.7 (Soft I2C) 			26 			XE.INT16 	GPX2.0 (#24) 	
 27 			XE.INT25 	GPX3.1 (Soft I2C) 	 		28 			GND 		
 29 			1.8V		/ 							30 			GND 
-
+`
 ### Level shifter
 
 Pin Number  Name		Pin Number  Name      
