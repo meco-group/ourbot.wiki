@@ -111,8 +111,10 @@ D9(level)		SDOXM
 ```
 Between level outputs and IMU inputs there are pull-up resistors. Values: 380 Ohm for CSG and CSXM, 1.8 kOhm for SCL, SDA and SDOG/SDOXM
 
-Wiring: level output --> resistor --> 3.3V
-
-                     --> IMU input
+Wiring:
+```
+level output --> resistor --> 3.3V
+             --> IMU input
+```
 
 So there are two ways from the level output: immediately to the IMU input, or to the 3.3V via the pull-up resistor
