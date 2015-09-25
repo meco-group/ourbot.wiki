@@ -31,6 +31,16 @@ _spi_speed_port: SPI speed output port
 
 _spi_word_length_port: SPI word length output port
 
+## How it works
+
+SPI stands for serial peripheral interface and is a kind of communication standard. The Odroid XU3-lite contains a specific SPI interface, located at /dev/spidev1.0. It works together with linux' spidev. 
+
+For every spidevice there is: 
+  - Clock: which controls the whole communication
+  - MISO: master in slave out, typically data which comes in from the SPI device (sensor)
+  - MOSI: master out slave in, typically data sent from the master (odroid) to the SPI device (sensor) to make settings e.g. range 
+  - chip select: pin which selects if the sensor is read or not, or which part of the sensor is read e.g. accelerometer or gyroscope
+
 ## Cooperates with
 
 [IMU](imu)
