@@ -1,14 +1,14 @@
 ## Summary
 
-This component is responsible for all SPI communication. The component opens the SPI bus, makes all SPI settings and passes this information on to the SPI devices by using output ports.
+This sensor is actually a package of 3 sensors: accelerometer, gyroscope and magnetometer. There is also an integrated temperature sensor. With these measurements it is possible to determine the acceleration, angular velocity and orientation of the sensor (and the robot) in the world.
 
 ## Functionality of the component
 
-- Open the SPI bus, this gives a file descriptor which will be used for all SPI communication
-- Close the SPI bus, destroys de file descriptor
-- setSPIWordLength: bits per word
-- setSPISpeed: this depends on your specific SPI components, the slowest one will determine the maximum speed
-- setSPIMode: 0...3, the number depends on your SPI components, look in the data sheet to determine the correct mode
+- Set offset, scale and range
+- Measure raw data
+- Calibrate measured data
+- Calculate roll, pitch, yaw angles
+- Send out calibrated data
 
 ## Properties
 
@@ -31,12 +31,15 @@ _spi_speed_port: SPI speed output port
 
 _spi_word_length_port: SPI word length output port
 
+## How it works
+
+
+
 ## Wiring scheme
 
 See [wiring](wiring)
 
-Overview of working mechanism
+## Cooperates with
 
-Cooperates with...
-
-Hardware: level shifter, IMU,...
+- Sensor3d.h
+- [SPIDeviceInterface](spideviceinterface)
