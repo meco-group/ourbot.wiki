@@ -40,13 +40,25 @@ _pin_gyr:    Chip select pin of gyroscope
 
 ## Ports
 
-_fd_port: File descriptor output port
+_raw_imu_acc_port: accelerometer data input port
 
-_spi_mode_port: SPI mode output port
+_raw_imu_gyr_port: gyroscope data input port
 
-_spi_speed_port: SPI speed output port
+_raw_imu_mag_port: magnetometer data input port
 
-_spi_word_length_port: SPI word length output port
+_raw_imu_tmp_port: temperature data input port
+
+_cal_imu_transacc_port: translational acceleration port
+
+_cal_imu_dorientation_3d_port: angular velocity (3d) port
+
+_cal_imu_orientation_3d_port: orientation (3d) port
+
+_cal_imu_dorientation_port:  angular velocity around z-axis port
+
+_cal_imu_orientation_port: orientation in x-y plane port
+
+_cal_imu_temperature_port: temperature port
 
 ## How it works
 
