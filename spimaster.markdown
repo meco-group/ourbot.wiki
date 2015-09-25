@@ -24,8 +24,11 @@ _speed
 ## Ports
 
 _fd_port: File descriptor output port
+
 _spi_mode_port: SPI mode output port
+
 _spi_speed_port: SPI speed output port
+
 _spi_word_length_port: SPI word length output port
 
 ## Contains
