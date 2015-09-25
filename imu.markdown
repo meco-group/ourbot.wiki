@@ -12,14 +12,31 @@ This sensor is actually a package of 3 sensors: accelerometer, gyroscope and mag
 
 ## Properties
 
-_device
+_acc_offset: User defined offset of accelerometer
 
-_mode
+_mag_offset: User defined offset of magnetometer
 
-_bits
+_gyr_offset: User defined offset of gyroscope
 
-_speed
+_tmp_offset: User defined offset of temperature sensor
 
+_acc_scale:  User defined  scaling factor for accelerometer
+
+_mag_scale:  User defined  scaling factor for magnetometer
+
+_gyr_scale:  User defined  scaling factor for gyroscope
+
+_tmp_scale:  User defined  scaling factor for temperature sensor
+
+_acc_range:  Range for accelerometer
+
+_mag_range:  Range for magnetometer
+
+_gyr_range:  Range for gyroscope
+
+_pin_accmag: Chip select pin of accelerometer and magnetometer
+
+_pin_gyr:    Chip select pin of gyroscope
 
 ## Ports
 
