@@ -31,7 +31,7 @@ _spi_speed_port: SPI speed output port
 
 _spi_word_length_port: SPI word length output port
 
-## Contains
+## Cooperates with
 
 [IMU](imu)
 
