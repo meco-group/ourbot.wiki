@@ -49,13 +49,15 @@ A first test would be to steer a LED ([see](http://forum.odroid.com/viewtopic.ph
 cd /sys/class/gpio/
 echo 173 > export  //export the gpio
 cd gpio173
-echo out > direction
-echo 0 > value
-echo 1 > value
+echo out > direction //make the gpio an output pin
+echo 0 > value //set pin low
+echo 1 > value //set pin high
+```
 
-Of via een .c file:
+Or via a .c file:
 
-(je moet eerst wel de gpio173 exporten en als output pin zetten)
+```
+First export gpio 173and make it an output pin.
 
 #include <stdio.h>
 #include <string.h>
@@ -76,6 +78,7 @@ int main(int argc, char *argv[]) {
     }
 }
 ```
+
 
 
 
