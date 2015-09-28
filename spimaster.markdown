@@ -47,7 +47,7 @@ A first test would be to steer a LED ([see](http://forum.odroid.com/viewtopic.ph
 
 ```
 cd /sys/class/gpio/
-echo 173 > export  #export the gpio
+echo 173 > export  //export the gpio
 cd gpio173
 echo out > direction
 echo 0 > value
