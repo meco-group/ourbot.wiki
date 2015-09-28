@@ -81,11 +81,23 @@ int main(int argc, char *argv[]) {
 }
 ```
 
+Exporting GPIO pins is only allowed to root users by default. On the other hand the export and unexport commands are also only for root users. Finally the folder /dev/spidev1.0, which contains the SPI-bus also requires root permissions to use. That is why we need to change these permissions. This is done by the script launchSPI.sh, which is located in the home directory. The script is added to the ~/.bashrc, so executed at startup of the Odroid. Contents:
 
-
-
-
-
+```
+#! /bin/bash
+sudo chmod 606 /dev/spidev1.0
+sudo chmod 606 /sys/class/gpio/export
+sudo chmod 606 /sys/class/gpio/unexport
+sleep 1
+echo 18 > /sys/class/gpio/export
+sleep 1
+sudo chmod 606 /sys/class/gpio/gpio18/value
+sudo chmod 606 /sys/class/gpio/gpio18/direction
+echo 21 > /sys/class/gpio/export
+sleep 1
+sudo chmod 606 /sys/class/gpio/gpio21/value
+sudo chmod 606 /sys/class/gpio/gpio21/direction 
+```
 ## Cooperates with
 
 [IMU](imu)
