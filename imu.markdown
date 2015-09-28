@@ -102,6 +102,8 @@ All registers of the accelerometer are set by 8-bit numbers. E.g. to set the ran
 
 See [wiring](wiring)
 
+Note the need of a level shifter. The reason that you need a level shifter is that the Odroid pins give 1.8V on the output while the IMU works at 3.3V and is powered with 3.3-5V. The level shifter makes sure that e.g. the chip select signals are shifted from 1.8V to 3.3V.
+
 ## Cooperates with
 
 - Sensor3d.h: This class describes a sensor which makes measurements in the 3D space. Each sensor has an ID, offset, scale, conversion factor (measurement units to SI-units). Raw data is written to the sensor, is then calibrated and is stored in the sensor's data field. There will be four instances of this class: accelerometer, gyroscope, magnetometer and temperature sensor.
