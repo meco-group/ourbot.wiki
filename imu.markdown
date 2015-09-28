@@ -16,6 +16,8 @@ Example code to interface the sensor can be found [here](https://github.com/adaf
 
 ## Properties
 
+The properties are loaded from a .cpf file, which is written in XML. A higher level component will be responsible for loading the contents of the .cpf file into the IMU.
+
 _acc_offset: User defined offset of accelerometer
 
 _mag_offset: User defined offset of magnetometer
@@ -81,6 +83,20 @@ LSM9DS0_ACCELRANGE_2G = (0b000 << 3) `
 All registers of the accelerometer are set by 8-bit numbers. E.g. to set the range of the accelerometer you have to write a certain number to a certain register. The number that you will write consists of 8 bits, above you can see that only 3 bits will determine the range. These bits turn out to be bit 3, 4, 5, why? Since the number 0b000 (= binary 000) is shifted 3 bits to the left, starting from the rightmost bit (number 8). Meaning that they come in place 3,4,5. Suppose that we have xxxx xxxx and then put 0b000<<3 then this becomes xx00 0xxx.
 
 - The values of output (measurements) are expressed as two's complement and as low and high parts 8 bit numbers, to get the full 16 bit number you have to concatenate them. This looks like: 
+
+```
+  uint8_t xlo = buffer[1]; //low  bit of x-measurement
+  int16_t xhi = buffer[2]; //high bit of x-measurement
+  uint8_t ylo = buffer[3];
+  int16_t yhi = buffer[4];
+  uint8_t zlo = buffer[5];
+  int16_t zhi = buffer[6];
+
+  // Shift values to create properly formed integer (low byte first)
+  xhi <<= 8; xhi |= xlo;
+  yhi <<= 8; yhi |= ylo;
+  zhi <<= 8; zhi |= zlo;
+```
 
 ## Wiring scheme
 
