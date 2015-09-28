@@ -78,5 +78,5 @@ See [wiring](wiring)
 
 ## Cooperates with
 
-- Sensor3d.h
+- [Sensor3d.h](sensor3d)
 - [SPIDeviceInterface](spideviceinterface)
