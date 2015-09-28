@@ -4,6 +4,11 @@ This is a pure virtual class which gives the interface of a SPI device. The comp
 
 ## Functionality of the component
 
+- Read in the SPI settings and the file descriptor
+- Update the SPI settings and the file descriptor
+- read and write byte(s)
+- init and clean up GPIO's
+
 ## Properties
 
 /
@@ -35,5 +40,4 @@ Note that readByte and writeByte still require a 4 byte buffer, of which only th
 ## Cooperates with
 
 - gpio.h: Linux file system has a feature that simplifies GPIO access. In Linux, memory is separated into two spaces, i.e., kernel space and user space. Kernel space is part of memory occupied by the kernel modules, device drivers and everything that is under kernel’s control, whilst user space is the memory area which all user applications use. Linux treats all devices as if they are files. For instance, GPIOs are just files to the Linux. Thus, accessing GPIOs is like reading/writing of/to these files. Usually these GPIO pins are in kernel space (i.e., directly managed by kernel modules), but there is an easy way to manage these pins from user space.
-
 The feature to do GPIO access is called SYSfs. SYSfs exports information about devices and drivers from the kernel space to user space. For more information see [here] (https://www.kernel.org/doc/Documentation/gpio/sysfs.txt)
