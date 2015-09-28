@@ -2,6 +2,9 @@
 
 This sensor is actually a package of 3 sensors: accelerometer, gyroscope and magnetometer. There is also an integrated temperature sensor. With these measurements it is possible to determine the acceleration, angular velocity and orientation of the sensor (and the robot) in the world.
 
+The sensor is a LSM9DS0, connected to an Adafruit breakout board. The datasheet can be found [here] (https://learn.adafruit.com/downloads/pdf/adafruit-lsm9ds0-accelerometer-gyro-magnetometer-9-dof-breakouts.pdf).
+Example code to interface the sensor can be found [here](https://github.com/adafruit/Adafruit_LSM9DS0_Library)
+
 ## Functionality of the component
 
 - Set offset, scale and range
@@ -62,7 +65,12 @@ _cal_imu_temperature_port: temperature port
 
 ## How it works
 
+The IMU has 6 pins (see also the explanation of SPI in [SPImaster](spimaster)):
 
+  - Clock (SCL): synchronizes everything
+  - MISO (SDOXM, SDOG): divided over two pins, one contains the output of the accelerometer and magnetometer (accmag), the other contains output of the gyroscope. Both are connected to each other since there can only be one output active at a time.
+  - MOSI (SDA): data send to this port always contains a certain register to read from/write to first. The following data contains e.g. the range of the sensor, selection of the x-axis of the accelerometer,...
+  - Chip select (CSXM, CSG): divided over two pins, one for the accmag, one for the gyroscope. If you want to read data from e.g. the gyroscope, the chip select of the gyroscope has to be pulled low.
 
 ## Wiring scheme
 
