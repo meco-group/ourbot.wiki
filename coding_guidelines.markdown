@@ -13,7 +13,6 @@ orocos_component(SPIMaster SPIMaster/SPIMaster-component.hpp SPIMaster/SPIMaster
 orocos_install_headers(SPIMaster/SPIMaster-component.hpp SPIDeviceInterface/SPIDeviceInterface.hpp SPIDeviceInterface/gpio.h IMU/IMU.hpp IMU/sensor3d.hpp)
 ```
 This expresses that the main component is SPIMaster, which contains the SPIDeviceInterface in the folder SPIDeviceInterface, the IMU in the folder IMU and also includes the required code gpio and sensor3d. 
-
 Note: don't put this in 3 separate statements, that is only allowed in examples like EstimatorInterface which contains the interface, a standard implementation and an implementation for distributed control. When everything is connected, like in the SPIMaster or in the SerialInterface this is not allowed.
 
 ## Coding guidelines
