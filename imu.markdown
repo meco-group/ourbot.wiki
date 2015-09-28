@@ -2,7 +2,7 @@
 
 This sensor is actually a package of 3 sensors: accelerometer, gyroscope and magnetometer. There is also an integrated temperature sensor. With these measurements it is possible to determine the acceleration, angular velocity and orientation of the sensor (and the robot) in the world.
 
-The sensor is a LSM9DS0, connected to an Adafruit breakout board. The datasheet can be found [here] (https://learn.adafruit.com/downloads/pdf/adafruit-lsm9ds0-accelerometer-gyro-magnetometer-9-dof-breakouts.pdf).
+The sensor is a LSM9DS0, connected to an Adafruit breakout board. The datasheet of the breakout board can be found [here] (https://learn.adafruit.com/downloads/pdf/adafruit-lsm9ds0-accelerometer-gyro-magnetometer-9-dof-breakouts.pdf). The datasheet of the sensor itself can be found [here](http://www.st.com/st-web-ui/static/active/en/resource/technical/document/datasheet/DM00087365.pdf)
 Example code to interface the sensor can be found [here](https://github.com/adafruit/Adafruit_LSM9DS0_Library)
 
 ## Functionality of the component
