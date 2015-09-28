@@ -33,13 +33,51 @@ _spi_word_length_port: SPI word length output port
 
 ## How it works
 
-SPI stands for Serial Peripheral Interface and is a kind of communication standard. The Odroid XU3-lite contains a specific SPI interface, located at /dev/spidev1.0. In fact, it is a realization of linux' spidev module. 
+SPI stands for Serial Peripheral Interface and is a kind of communication standard. The Odroid XU3-lite contains a specific SPI interface, located at /dev/spidev1.0. In fact, it is a realization of linux' spidev module. Some documentation on this can be found [here](https://www.kernel.org/doc/Documentation/spi/spi-summary) and [here](https://www.kernel.org/doc/Documentation/spi/spidev). The source code of spidev can be found [here](https://github.com/hardkernel/linux/blob/odroid-3.8.y/drivers/spi/spidev.c). Information about how to install the SPI interface on the Odroid can be found [here](http://odroid.com/dokuwiki/doku.php?id=en:xu3_hardware_spi). This webpage also contains example code to send a SPI message.
 
 For every SPIdevice there is: 
   - Clock: which controls/times the whole communication
   - MISO: master in slave out, typically data which comes in from the SPI device (sensor) e.g. sensor data
   - MOSI: master out slave in, typically data sent from the master (odroid) to the SPI device (sensor) to make settings e.g. range 
-  - Chip select: pin which selects if the sensor is read or not, or which part of the sensor is read e.g. accelerometer or gyroscope
+  - Chip select: pin which selects if the sensor is read or not, or which part of the sensor is read e.g. accelerometer or gyroscope part of the IMU.
+
+To steer a SPI device you will need to use the GPIO-pins on the expansion header of the Odroid. Information about the meaning of each pin can be found [here](http://odroid.com/dokuwiki/doku.php?id=en:xu3_hardware#expansion_connectors). The necessary pins for SPI are: SPI_1.MOSI, SPI_1.MISO, SPI_1.CLK. Note that the chip select is missing here, we will create our own chip select by using a GPIO. These GPIO numbers are displayed in the overview as e.g. XE.INT13 GPX1.5 (#21). This means that the GPIO number is 21. The GPIO's are located on a specific chip and need to be exported to make them accessible.  
+
+A first test would be to steer a LED ([see](http://forum.odroid.com/viewtopic.php?f=80&t=4894)). First connect to the Odroid by using SSH.
+
+```
+cd /sys/class/gpio/
+echo 173 > export  #export the gpio
+cd gpio173
+echo out > direction
+echo 0 > value
+echo 1 > value
+
+Of via een .c file:
+
+(je moet eerst wel de gpio173 exporten en als output pin zetten)
+
+#include <stdio.h>
+#include <string.h>
+
+int main(int argc, char *argv[]) {
+    
+    FILE *zero, *one;
+    zero = fopen("/sys/class/gpio/gpio173/value", "w");
+    one = fopen("/sys/class/gpio/gpio173/value", "w");
+
+    while(1) {
+        fputs("0\n", zero);
+        fflush(zero);
+        sleep (1);
+        fputs("1\n", one);
+        fflush(one);
+        sleep(1);
+    }
+}
+```
+
+
 
 
 
