@@ -11,7 +11,8 @@ Example code to interface the sensor can be found [here](https://github.com/adaf
 - Measure raw data
 - Calibrate measured data
 - Calculate roll, pitch, yaw angles
-- Send out calibrated data
+- Send out calibrated data, this happens in the updatehook of the IMU, which is executed by the IO-component
+- The IO-component continuously offers data to all its slaves, the slaves pick off the data if they need it e.g. estimator asks the IO-component for measurements
 
 ## Properties
 
@@ -74,11 +75,12 @@ The IMU has 6 pins (see also the explanation of SPI in [SPImaster](spimaster)):
 
 About the code: 
 
-### Shifting bits
+- Shifting bits
 `
 LSM9DS0_ACCELRANGE_2G = (0b000 << 3) ` 
-This means that there is an 8-bit number to set up some aspect of the accelerometer, in which bit 3,4,5 define the scaling. 0b000 << 3 means that you shift the number 000 3 bits to the left. So starting from the rightmost bit (bit 8) you shift them 3 places to the left, meaning that they come in place 3,4,5. Suppose that we have xxxx xxxx and then put 0b000<<3 then this becomes xx00 0xxx.
-The values of output are expressed as two's complement and as low and high parts 8 bit numbers --> to get the full 16 bit number you have to concatenate them
+All registers of the accelerometer are set by 8-bit numbers. E.g. to set the range of the accelerometer you have to write a certain number to a certain register. The number that you will write consists of 8 bits, above you can see that only 3 bits will determine the range. These bits turn out to be bit 3, 4, 5, why? Since the number 0b000 (= binary 000) is shifted 3 bits to the left, starting from the rightmost bit (number 8). Meaning that they come in place 3,4,5. Suppose that we have xxxx xxxx and then put 0b000<<3 then this becomes xx00 0xxx.
+
+- The values of output (measurements) are expressed as two's complement and as low and high parts 8 bit numbers, to get the full 16 bit number you have to concatenate them. This looks like: 
 
 ## Wiring scheme
 
