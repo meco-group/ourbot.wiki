@@ -7,7 +7,14 @@
 
 - In our code we often use `std::vector<T>`'s. This because it is a user-friendly way of defining dynamic array's and because it is supported by Orocos for real-time data transport. A good introduction/tutorial to `std::vector<T>` can be found [here](http://www.codeguru.com/cpp/cpp/cpp_mfc/stl/article.php/c4027/C-Tutorial-A-Beginners-Guide-to-stdvector-Part-1.htm).
 
-- Using inheritance in Orocos? To inherit from an Orocos component you need to make a library of it. This is done by adding at the bottom of the .cpp file: ORO_CREATE_COMPONENT_LIBRARY() and ORO_LIST_COMPONENT_TYPE(MASTER_COMPONENT) (instead of ORO_CREATE_COMPONENT(COMPONENTNAME) ). In the components which inherit you need to place ORO_LIST_COMPONENT_TYPE(COMPONENT_NAME) in the .cpp file.
+- Using inheritance in Orocos? To inherit from an Orocos component you need to make a library of it. This is done by adding at the bottom of the .cpp file: ORO_CREATE_COMPONENT_LIBRARY() and ORO_LIST_COMPONENT_TYPE(MASTER_COMPONENT) (instead of ORO_CREATE_COMPONENT(COMPONENTNAME) ). In the components which inherit you need to place ORO_LIST_COMPONENT_TYPE(COMPONENT_NAME) in the .cpp file. In the CmakeLists.txt you need to adapt the lines orocos_component and orocos_install_headers and include the other components. E.g. when you have a parent component SPIMaster, which contains several elements, then you need to include all these elements in the orocos_component en orocos_install_headers, with their corresponding folder. About the file structure: you make one main folder SPIMaster, which contains all elements of a standard Orocos component. The difference is that the src folder will now contain folders for all child components, and also for the parent component itself. The child component folders will only contain the .cpp and .hpp component files, the parent component folder will in addition also contain the plugin, service and support files. To be able to compile this component (SPIMaster) with all of its dependencies, you need to adapt the overall CmakeLists.txt (which is at the same level of the different component folders) like follows: 
+```
+orocos_component(SPIMaster SPIMaster/SPIMaster-component.hpp SPIMaster/SPIMaster-component.cpp SPIDeviceInterface/SPIDeviceInterface.cpp SPIDeviceInterface/SPIDeviceInterface.hpp SPIDeviceInterface/gpio.c SPIDeviceInterface/gpio.h IMU/IMU.cpp IMU/IMU.hpp IMU/sensor3d.cpp IMU/sensor3d.hpp)
+orocos_install_headers(SPIMaster/SPIMaster-component.hpp SPIDeviceInterface/SPIDeviceInterface.hpp SPIDeviceInterface/gpio.h IMU/IMU.hpp IMU/sensor3d.hpp)
+```
+This expresses that the main component is SPIMaster, which contains the SPIDeviceInterface in the folder SPIDeviceInterface, the IMU in the folder IMU and also includes the required code gpio and sensor3d. 
+
+Note: don't put this in 3 separate statements, that is only allowed in examples like EstimatorInterface which contains the interface, a standard implementation and an implementation for distributed control. When everything is connected, like in the SPIMaster or in the SerialInterface this is not allowed.
 
 ## Coding guidelines
 
