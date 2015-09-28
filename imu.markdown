@@ -72,6 +72,14 @@ The IMU has 6 pins (see also the explanation of SPI in [SPImaster](spimaster)):
   - MOSI (SDA): data send to this port always contains a certain register to read from/write to first. The following data contains e.g. the range of the sensor, selection of the x-axis of the accelerometer,...
   - Chip select (CSXM, CSG): divided over two pins, one for the accmag, one for the gyroscope. If you want to read data from e.g. the gyroscope, the chip select of the gyroscope has to be pulled low.
 
+About the code: 
+
+### Shifting bits
+`
+LSM9DS0_ACCELRANGE_2G = (0b000 << 3) ` 
+This means that there is an 8-bit number to set up some aspect of the accelerometer, in which bit 3,4,5 define the scaling. 0b000 << 3 means that you shift the number 000 3 bits to the left. So starting from the rightmost bit (bit 8) you shift them 3 places to the left, meaning that they come in place 3,4,5. Suppose that we have xxxx xxxx and then put 0b000<<3 then this becomes xx00 0xxx.
+The values of output are expressed as two's complement and as low and high parts 8 bit numbers --> to get the full 16 bit number you have to concatenate them
+
 ## Wiring scheme
 
 See [wiring](wiring)
