@@ -78,5 +78,5 @@ See [wiring](wiring)
 
 ## Cooperates with
 
-- Sensor3d.h: This class describes a sensor which makes measurements in the 3D space. Each sensor has an ID, offset, scale, conversion factor (measurement units to SI-units). Raw data is written to the sensor, is then calibrated and is stored in the sensor's data field. 
+- Sensor3d.h: This class describes a sensor which makes measurements in the 3D space. Each sensor has an ID, offset, scale, conversion factor (measurement units to SI-units). Raw data is written to the sensor, is then calibrated and is stored in the sensor's data field. There will be four instances of this class: accelerometer, gyroscope, magnetometer and temperature sensor.
 - [SPIDeviceInterface](spideviceinterface)
