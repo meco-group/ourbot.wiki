@@ -97,6 +97,10 @@ All registers of the accelerometer are set by 8-bit numbers. E.g. to set the ran
   yhi <<= 8; yhi |= ylo;
   zhi <<= 8; zhi |= zlo;
 ```
+About the magnetometer:
+
+The magnetometer measures the magnetic field of the earth in 3 axis. These measurements can be used to calculate the heading of the sensor. But tilting of the sensor will have an influence on this calculations. So in practice you need to use the accelerometer measurements to compensate for sensor tilting while calculating the roll, pitch, yaw angles. Documentation can be found [here](https://www.pololu.com/file/download/LSM303DLH-compass-app-note.pdf?file_id=0J434) on page 19 and following. The heading will now be the angle w.r.t. the north pole.
+To implement these formulas the accelerometer and magnetometer data was normalized. 
 
 ## Wiring scheme
 
