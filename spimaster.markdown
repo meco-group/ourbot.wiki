@@ -12,6 +12,8 @@ This component is responsible for all SPI communication. The component opens the
 
 ## Properties
 
+The properties are loaded from a .cpf file, which is written in XML. A higher level component will be responsible for loading the contents of the .cpf file into the SPIMaster.
+
 _device
 
 _mode
