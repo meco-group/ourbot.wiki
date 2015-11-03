@@ -14,34 +14,38 @@ Open Odroid utility: `sudo odroid-utility.sh`
 ## Network configuration
 The odroid network cards are configured as follows:
 - eth0: receives ip via DHCP
-- wlan2: has a static ip. Makes connection on wpa wireless network provided by router
+- wlan2: if connected to ourbot network: gets static ip. If connected to RoboNet_24: gets ip (192.168.10.248) via DHCP. 
+
+The wpa supplicant config file (/etc/wpa_supplicant/wpa_supplicant.conf) looks as follows:
+```
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+update_config=1
+
+network={
+ssid="ourbot"
+psk="ourbotourbot"
+id_str="ourbot"
+}
+
+network={
+ssid="RoboNet_24"
+psk="westmalle"
+id_str="robonet"
+}
+```
+
 The network file (/etc/network/interfaces) looks as follows:
-
 ```
-auto eth0
-iface eth0 inet dhcp
-
 auto wlan2
-iface wlan2 inet static
-   address 192.168.0.2
-   netmask 255.255.255.0
-   gateway 192.168.0.1
-   wpa-ssid ourbot
-   wpa-psk ourbotourbot
-```
+allow-hotplug wlan2
+iface wlan2 inet manual
+wpa-roam /etc/wpa_supplicant/wpa_supplicant.conf
 
-For ad-hoc wireless network (doesn't work that stable):
+iface ourbot inet static
+address 192.168.0.2
+netmask 255.255.255.0
+gateway 192.168.0.1
 
-```
-auto eth0
-iface eth0 inet dhcp
-
-auto wlan2
-iface wlan2 inet static
-   address 192.168.0.2
-   netmask 255.255.255.0
-   wireless-channel 1
-   wireless-essid ourbot
-   wireless-mode ad-hoc
+iface robonet inet dhcp
 ```
 If you want to provide the Odroid with a temporary internet connection (eg. in order to download software), connect the Odroid via ethernet cable to a PC. On the PC, configure the ethernet port to share its internet connection to devices connected to this port (in Ubuntu: go to network manager, and select 'Options' for Wired Connection. Go to tab 'IPv4 Settings' and select Method:'Shared to other computers'. Now, your PC will function as a NAT router with DHCP: the Odroid gets an IP address of the PC (+gateway = ethernet port of the PC) and can connect to the internet through the PC. Search the IP it retrieves via `nmap` and you can `ssh` into it and download the stuff you want.
