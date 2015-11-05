@@ -14,7 +14,7 @@ Open Odroid utility: `sudo odroid-utility.sh`
 ## Network configuration
 The odroid network cards are configured as follows:
 - eth0: receives ip via DHCP
-- wlan2: if connected to ourbot network: gets static ip. If connected to RoboNet_24: gets ip (192.168.10.248) via DHCP. 
+- wlan2: receive ip via DHCP. This ip is fixed (based on the MAC of NIC)
 
 The wpa supplicant config file (/etc/wpa_supplicant/wpa_supplicant.conf) looks as follows:
 ```
@@ -41,11 +41,14 @@ allow-hotplug wlan2
 iface wlan2 inet manual
 wpa-roam /etc/wpa_supplicant/wpa_supplicant.conf
 
-iface ourbot inet static
-address 192.168.0.2
-netmask 255.255.255.0
-gateway 192.168.0.1
+iface ourbot inet dhcp
 
 iface robonet inet dhcp
 ```
+The allocation of the ip's is as follows:
+```
+dave (7c:dd:90:73:6a:96): 192.168.10.248
+ruben (c4:d9:87:21:17:77): 192.168.10.247
+```
+
 If you want to provide the Odroid with a temporary internet connection (eg. in order to download software), connect the Odroid via ethernet cable to a PC. On the PC, configure the ethernet port to share its internet connection to devices connected to this port (in Ubuntu: go to network manager, and select 'Options' for Wired Connection. Go to tab 'IPv4 Settings' and select Method:'Shared to other computers'. Now, your PC will function as a NAT router with DHCP: the Odroid gets an IP address of the PC (+gateway = ethernet port of the PC) and can connect to the internet through the PC. Search the IP it retrieves via `nmap` and you can `ssh` into it and download the stuff you want.
