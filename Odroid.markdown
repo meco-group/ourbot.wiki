@@ -36,9 +36,19 @@ id_str="robonet"
 
 The network file (/etc/network/interfaces) looks as follows:
 ```
-auto wlan2
-allow-hotplug wlan2
-iface wlan2 inet manual
+# interfaces(5) file used by ifup(8) and ifdown(8)
+# Include files from /etc/network/interfaces.d:
+source-directory /etc/network/interfaces.d
+
+auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet dhcp
+
+auto wlan1
+allow-hotplug wlan1
+iface wlan1 inet manual
 wpa-roam /etc/wpa_supplicant/wpa_supplicant.conf
 
 iface ourbot inet dhcp
