@@ -46,14 +46,18 @@ iface lo inet loopback
 auto eth0
 iface eth0 inet dhcp
 
-auto wlan1
-allow-hotplug wlan1
-iface wlan1 inet manual
+auto wlan0
+allow-hotplug wlan0
+iface wlan0 inet manual
 wpa-roam /etc/wpa_supplicant/wpa_supplicant.conf
 
-iface ourbot inet dhcp
+#iface wlan0 inet dhcp
+#wpa-ssid RoboNet_24
+#wpa-psk westmalle
 
-iface robonet inet dhcp
+iface wlan0 inet dhcp
+wpa-ssid odroid
+wpa-psk odroidodroid
 ```
 The allocation of the ip's is as follows:
 ```
