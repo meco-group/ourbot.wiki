@@ -16,7 +16,7 @@ As we work with several people on the ourbot project, it is important to have so
 - Flashing an image to the eMMC: [here](http://odroid.com/dokuwiki/doku.php?id=en:odroid_flashing_tools) or [here](http://com.odroid.com/sigong/blog/blog_list.php?bid=130). Images can be found [here](http://odroid.com/dokuwiki/doku.php?id=en:xu3_release_linux_ubuntu).
 
 ## Do's and don'ts
-Just a sum up of stupid things we did :)
+Just a sum up of stupid things we once did :)
 ### Do:
 - Use jumper wires to measure voltage on pins indirectly. This lowers the risk of making a short circuit while measuring.
 - If a cable is disconnected use the wiring scheme to reconnect it at the right spot. Don't randomly put it back.

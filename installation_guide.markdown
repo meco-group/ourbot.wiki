@@ -1,7 +1,7 @@
-## Installation guide
+# Installation guide
 
-### Notebook installation
-This section describes the different steps required to deploy the ourBots from your notebook. This guide only applies for systems running Ubuntu 14.04.
+## Notebook installation
+This section describes the different steps required to install the necessary software in order to deploy the ourbots from your notebook. This guide only applies for systems running Ubuntu 14.04.
 * Install and configure ROS
     - Setup sources.list (in order to accept software from packages.ros.org)
 
@@ -42,16 +42,129 @@ This section describes the different steps required to deploy the ourBots from y
 
     `sudo ln -s /opt/ros/indigo/bin /opt/ros/indigo/share/ocl/bin`
 
+* Install openCV
+    `sudo apt-get install libopencv-dev libopencv-highgui-dev`
+
+* Install and configure NTP daemon
+    We use NTP in order to synchronize the system clocks of all robots and the notebook. This is required in order to merge global positions determined by the camera at the correct time in the Kalman filter.
+
+    - In order to use NTP, you will need to install the NTP daemon
+
+        `sudo apt-get install ntp`
+
+    - Then you will need to adapt your `/etc/ntp.conf` file. It should look like this:
+    ```
+    # /etc/ntp.conf, configuration for ntpd; see ntp.conf(5) for help
+    driftfile /var/lib/ntp/ntp.drift
+
+    # Enable this if you want statistics to be logged.
+    #statsdir /var/log/ntpstats/
+
+    statistics loopstats peerstats clockstats
+    filegen loopstats file loopstats type day enable
+    filegen peerstats file peerstats type day enable
+    filegen clockstats file clockstats type day enable
+
+    # Specify one or more NTP servers.
+
+    # Use servers from the NTP Pool Project. Approved by Ubuntu Technical Board
+    # on 2011-02-08 (LP: #104525). See http://www.pool.ntp.org/join.html for
+    # more information.
+    server 0.be.pool.ntp.org iburst
+    server 1.be.pool.ntp.org
+    server 2.be.pool.ntp.org
+    server 3.be.pool.ntp.org
+
+    # Access control configuration; see /usr/share/doc/ntp-doc/html/accopt.html for
+    # details.  The web page <http://support.ntp.org/bin/view/Support/AccessRestrictions>
+    # might also be helpful.
+    #
+    # Note that "restrict" applies to both servers and clients, so a configuration
+    # that might be intended to block requests from certain clients could also end
+    # up blocking replies from your own upstream servers.
+
+    # By default, exchange time with everybody, but don't allow configuration.
+    restrict -4 default kod notrap nomodify nopeer noquery
+    restrict -6 default kod notrap nomodify nopeer noquery
+
+    # Local users may interrogate the ntp server more closely.
+    restrict 127.0.0.1
+    restrict ::1
+    ```
+
 * Others required for deploy/write scripts
-    - Netcdf4 python library
+    `sudo pip install netcdf sshpass`
 
-    `sudo pip install netcdf`
+## Odroid installation
+* First boot of the odroid
+    - Make sure the eMMC module says 'click' when you attach it to the odroid board (this is not as easy as it sounds).
+    - When connecting the power supply, the red power LED should light up and the blue LED should blink. Normally the fan starts rotating. It stops after a while (CPU temperature is ok).
+    - The odroid is configurated to receive an IP-address via DHCP. Connect your notebook and the odroid to a DHCP server (eg. simple router). Determine your notebook's IP and corresponding network address: `sudo ifconfig`. Find IP of the odroid in your network: `nmap -sP 192.168.0.0/24` (replace with your network address). Connect with the Odroid via ssh: `ssh odroid@192.168.0.100` (replace with Odroid's IP). The standard ssh password for Odroid is odroid.
+    - Open Odroid utility: `sudo odroid-utility.sh`
+        * Extend the root partition: The root partition is only 4.9GB with 313MB available (run `df -h`). In order to extend it to our full 32GB, select 'Resize your root partition'. After this you should reboot the Odroid.
+        * 'Change hostname': Changed it to *dave*/*kurt*/*krist*.
+* Set the network config file: we are configured the odroid's network interfaces as follows:
+    - `eth0`: receives ip via DHCP
+    - `wlan2`: receive ip via DHCP. This ip is fixed (based on the MAC of NIC)
+The wpa supplicant config file (`/etc/wpa_supplicant/wpa_supplicant.conf`) looks as follows:
+    ```
+    ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+    update_config=1
 
-    - sshpass
+    network={
+    ssid="ourbot"
+    psk="******"
+    id_str="ourbot"
+    }
 
-    `sudo apt-get install sshpass`
+    network={
+    ssid="RoboNet_24"
+    psk="******"
+    id_str="robonet"
+    }
+    ```
 
-### Odroid installation
+    The network file (`/etc/network/interfaces`) looks as follows:
+    ```
+    # interfaces(5) file used by ifup(8) and ifdown(8)
+    # Include files from /etc/network/interfaces.d:
+    source-directory /etc/network/interfaces.d
+
+    auto lo
+    iface lo inet loopback
+
+    auto eth0
+    iface eth0 inet dhcp
+
+    auto wlan0
+    allow-hotplug wlan0
+    iface wlan0 inet manual
+    wpa-roam /etc/wpa_supplicant/wpa_supplicant.conf
+
+    iface wlan0 inet dhcp
+    wpa-ssid RoboNet_24
+    wpa-psk ******
+
+    iface wlan0 inet dhcp
+    wpa-ssid odroid
+    wpa-psk ******
+    ```
+    You should replace ****** by the password. Just ask us. If you want to provide the Odroid with a temporary internet connection (eg. in order to download software), connect the Odroid via ethernet cable to a PC. On the PC, configure the ethernet port to share its internet connection to devices connected to this port (in Ubuntu: go to network manager, and select 'Options' for Wired Connection. Go to tab 'IPv4 Settings' and select Method:'Shared to other computers'. Now, your PC will function as a NAT router with DHCP: the Odroid gets an IP address of the PC (+gateway = ethernet port of the PC) and can connect to the internet through the PC. Search the IP it retrieves via `nmap` and you can `ssh` into it and download the stuff you want.
+
+
+* Install and configure ROS
+* Install and configure Orocos
+* Install and build CasADi from sources. Simply follow the steps stated [here](https://github.com/casadi/casadi/wiki/InstallationLinux).
+* Install and configure NTP daemon
+* Install Canonical Scan Matcher library
+
+    `sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'`
+
+    `sudo apt-key adv --keyserver hkp://pool.sks-keyservers.net --recv-key 0xB01FA116`
+
+    `sudo apt-get update`
+
+    `sudo apt-get install ros-indigo-csm`
 
 * Install Eigen library
 
@@ -62,4 +175,23 @@ This section describes the different steps required to deploy the ourBots from y
     `sudo cp -r eigen-eigen-dc6cfdf9bcec/Eigen /usr/local/include`
 
 * Install libslicot
+
     `sudo apt-get install libslicot-dev`
+
+* Configurations for RPLidar
+
+    `cd /etc/udev/rules.d/`
+
+    `sudo touch 50-usb-serial.rules`
+
+    `sudo nano 50-usb-serial.rules`
+
+    - Write in this file:
+        `KERNEL=="ttyUSB0", USER="$odroid$", MODE="0666"`
+    - Reload the file calling:
+        `sudo /etc/init.d/udev restart`
+
+    `sudo gpasswd --add ${USER} dialout`
+
+## Cloning and building the Orocos components
+The software framework both on the notebook and odroids is composed of different Orocos components. The source code of these components is available at the ourbot repository. However it is still necessary to manually create the orocos components. Afterwards you can clone the repository such that the source files are adapted.
