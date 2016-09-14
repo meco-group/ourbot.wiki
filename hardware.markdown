@@ -15,7 +15,7 @@ Component | Unit price
 [Pololu set down 24V -> 5V 7A](http://www.robotshop.com/eu/en/bracket-pair-sharp-range-sensor-parallel.html) | 26.35
 [4x Mecanum wheels 100m](http://www.robotshop.com/eu/en/100mm-mecanum-wheel-set.html) | 145.75
 [Mecanum screw hub](http://www.robotshop.com/eu/en/set-screw-hub-6mm.html) | 13.06
-[4x Maxon DC motors](https://doc/info/maxon_motor.pdf) | 1249.44
+[4x Maxon DC motors](doc/info/maxon_motor.pdf) | 1249.44
 [LIPO battery](https://www.hobbyking.com/hobbyking/store/uh_viewItem.asp?idProduct=26760) | 24.41
 [LIPO voltage checker](http://hobbyking.com/hobbyking/store/__45007__HobbyKing_8482_Lipoly_Low_Voltage_Alarm_2s_6s_EU_Warehouse_.html) | 2.70
 [Camera See3Cam CU 40](https://www.e-consystems.com/OV4682-RGB-IR-USB3-camera.asp) | 140
