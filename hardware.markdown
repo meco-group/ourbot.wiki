@@ -20,14 +20,16 @@ Component | Unit price
 [LIPO voltage checker](http://hobbyking.com/hobbyking/store/__45007__HobbyKing_8482_Lipoly_Low_Voltage_Alarm_2s_6s_EU_Warehouse_.html) | 2.70
 [Camera See3Cam CU 40](https://www.e-consystems.com/OV4682-RGB-IR-USB3-camera.asp) | 140
 ## Mechanical drawings
+This table gives an overview of al CAD drawings that build up the ourbot's frame.
 
-
-An initial proposal for the required hardware can be found [here](https://docs.google.com/spreadsheets/d/1xBMrAHbW9gOLycLnhxkDAWL_A7TLKzW3Om2tbJ9u-aQ/edit?usp=sharing).
-
-## Mechanical parts
-Drawings for the mechanical parts can be found [here](https://www.dropbox.com/sh/g23d7li9o4pvfeb/AACH5HCL5RvM0indzJifHhyBa?dl=0)
-
-The detailed information of the used motors (including gearheads en encoders) can be found [here](https://www.dropbox.com/s/dfxxh0q1adn2dee/Maxon_motor.pdf?dl=0)
-
-## Wiring schemes
-Wiring schemes for the complete setup can be found [here](wiring)
+Part | dft | pdf
+-----|-----|-----
+Base plate | [(dft)](doc/cad/baseplate.dft) | [(pdf)](doc/cad/baseplate.pdf)
+Top plate | [(dft)](doc/cad/topplate.dft) | [(pdf)](doc/cad/topplate.pdf)
+Motor holder 1 | [(dft)](doc/cad/u_profile_full_1.dft) | [(pdf)](doc/cad/u_profile_full_1.pdf)
+Motor holder 2 | [(dft)](doc/cad/u_profile_full_2.dft) | [(pdf)](doc/cad/u_profile_full_2.pdf)
+Motor holder 3 | [(dft)](doc/cad/u_profile_regular_1.dft) | [(pdf)](doc/cad/u_profile_regular_1.pdf)
+Motor holder 4 | [(dft)](doc/cad/u_profile_regular_2.dft) | [(pdf)](doc/cad/u_profile_regular_2.pdf)
+Motor hub | [(dft)](doc/cad/motorhub.dft) | [(pdf)](doc/cad/motorhub.pdf)
+Battery plate | [(dft)](doc/cad/batteryplate.dft) | [(pdf)](doc/cad/batteryplate.pdf)
+Battery holder | [(dft)](doc/cad/batteryhook.dft) | [(pdf)](doc/cad/batteryhook.pdf)
