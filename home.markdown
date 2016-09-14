@@ -11,3 +11,4 @@ Pointers to start with are:
 - [Deploying](deploying)
 - [Further directions](pointers)
 
+This is a wiki, so it means you can adapt it. Please do so! If you are cooperating with us (eg. as a thesis student), you want to add/adapt something, please do so. This wiki can definitely improve a lot!
