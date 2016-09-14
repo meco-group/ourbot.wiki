@@ -19,7 +19,7 @@ A good introduction to ROS can be found [here](http://wiki.ros.org/ROS/Tutorials
 
 A brief introduction to Orocos can be found [here](http://people.mech.kuleuven.be/~orocos/pub/stable/documentation/rtt/v2.6.x/doc-xml/orocos-user-manual.html).
 
-[This page] (http://www.orocos.org/stable/documentation/rtt/v2.x/doc-xml/orocos-components-manual.html) contains a manual for component builders, including some simple examples.
+[This page](http://www.orocos.org/stable/documentation/rtt/v2.x/doc-xml/orocos-components-manual.html) contains a manual for component builders, including some simple examples.
 
 If you are looking for examples, [this page](http://www.orocos.org/wiki/rtt/examples-and-tutorials) contains example code for the RTT.
 
