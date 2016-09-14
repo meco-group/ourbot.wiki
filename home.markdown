@@ -1,24 +1,12 @@
-# OurBot Project
+# Welcome to the ourbot wiki!
+Welcome to the ourbot wiki! In case you just ended here lost: the ourbot is a mobile robotic platform which is designed, constructed and programmed by some guys from the [MECO research team](https://www.mech.kuleuven.be/en/pma/research/meco) of the Mechanical department of KU Leuven. In fact there is more than one robot! Currently three ourbots are built. Why three? We needed more than one because on of the guys is working on multi-agent systems. And two is just two. The goal of this setup is to validate motion planning algorithms developed in the MECO group.
 
-This wiki gives an overview of the ourBot project. The goal of this project is to build our own mobile platforms.
-For support, subscribe to our mailinglist [here](http://lists.mech.kuleuven.be/mailman/listinfo/ourbot): ourBot@lists.mech.kuleuven.be
+The *guys* are Ruben, Maarten and Tim. If you have any questions, just visit us at our office 01.23,, send us an e-mail or even better post your question on our [mailinglist](http://lists.mech.kuleuven.be/mailman/listinfo/ourbot): ourbot@lists.mech.kuleuven.be.
 
-[Hardware](hardware)
+Pointers to start with are:
+- [Installation guide](installation_guide)
+- [Hardware overview](hardware)
+- [Software overview](components)
+- [Deploying](deploying)
+- [Further directions](pointers)
 
-[Software](software)
-
-[Components](components)
-
-[Configuration of the Odroid](odroid)
-
-[Awesome shell scripts](shellscripts)
-
-[Meeting minutes](meetingMinutes)
-
-[Coding Tips & Tricks](coding_guidelines)
-
-[Interesting links](literature)
-
-[Troubleshooting](troubleshooting)
-
-[Do's and don'ts ] (dodont)

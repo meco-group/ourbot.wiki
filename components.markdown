@@ -1,10 +1,11 @@
-# Components overview
+# Software overview
+As you already could deduced from the installation guide, [Orocos](www.orocos.org) is used as general software framework. The idea is basically that the software is composed of different components which can run in different thread and which can exchange information by means of *ports.
 This page gives an overview of the different orocos components and how they are interconnected. For each component its main goal is shortly stated. For more details you are referred to the source code of the component, which is found in the `src` subdirectory of the component's directory. Note that all stated update rates are nominal values. You can change them in the `system-config.cpf` files of both ourbot and emperor.
 
 ## Ourbot components
 The figure below gives an overview of the components running on the onboard odroid boards of the ourbots.
 
-<img align="middle" src="ourbot-components.svg" alt="Ourbot components"/>
+<img align="middle" src="figures/ourbot-components.svg" alt="Ourbot components"/>
 
 ### Deployer
 The Deployer component implements a state-machine which is responsible for the different steps during deployment. Basically it loads all other components, load configuration properties, configures the components, connects the components and sets the activities of the components. It is triggered when a state transition event occurs.
@@ -32,7 +33,7 @@ The Reporter is capable to log values which were put on output ports. You can ea
 ## Emperor components
 The emperor is the central device deploying and orchestrating all ourbots. It is commenly implemented on the user's laptop. The figure below gives an overview of its components.
 
-<img src="emperor-components.svg" alt="Emperor components"/>
+<img src="figures/emperor-components.svg" alt="Emperor components"/>
 
 ### Deployer
 The Deployer component implements a state-machine which is responsible for the different steps during deployment. Basically it loads all other components, load configuration properties, configures the components, connects the components and set the activities of the components. It is triggered when a state transition event occurs.
