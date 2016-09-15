@@ -53,6 +53,7 @@ This section describes the different steps required to install the necessary sof
         `sudo apt-get install ntp`
 
     - Then you will need to adapt your `/etc/ntp.conf` file. It should look like this:
+
     ```
     # /etc/ntp.conf, configuration for ntpd; see ntp.conf(5) for help
     driftfile /var/lib/ntp/ntp.drift
@@ -107,6 +108,7 @@ This section describes the different steps required to install the necessary sof
     - `eth0`: receives ip via DHCP
     - `wlan2`: receive ip via DHCP. This ip is fixed (based on the MAC of NIC)
 The wpa supplicant config file (`/etc/wpa_supplicant/wpa_supplicant.conf`) looks as follows:
+
     ```
     ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
     update_config=1
@@ -125,6 +127,7 @@ The wpa supplicant config file (`/etc/wpa_supplicant/wpa_supplicant.conf`) looks
     ```
 
     The network file (`/etc/network/interfaces`) looks as follows:
+
     ```
     # interfaces(5) file used by ifup(8) and ifdown(8)
     # Include files from /etc/network/interfaces.d:
@@ -149,6 +152,7 @@ The wpa supplicant config file (`/etc/wpa_supplicant/wpa_supplicant.conf`) looks
     wpa-ssid odroid
     wpa-psk ******
     ```
+
     You should replace ****** by the password. Just ask us. If you want to provide the Odroid with a temporary internet connection (eg. in order to download software), connect the Odroid via ethernet cable to a PC. On the PC, configure the ethernet port to share its internet connection to devices connected to this port (in Ubuntu: go to network manager, and select 'Options' for Wired Connection. Go to tab 'IPv4 Settings' and select Method:'Shared to other computers'. Now, your PC will function as a NAT router with DHCP: the Odroid gets an IP address of the PC (+gateway = ethernet port of the PC) and can connect to the internet through the PC. Search the IP it retrieves via `nmap` and you can `ssh` into it and download the stuff you want.
 
 
