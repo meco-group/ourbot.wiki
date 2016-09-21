@@ -94,6 +94,7 @@ This section describes the different steps required to install the necessary sof
     ```
 
 * Others required for deploy/write scripts
+
     `sudo pip install netcdf sshpass`
 
 ## Odroid installation
