@@ -1,0 +1,11 @@
+# Deploying the system
+
+If you [installed](installation) and [built](building) all components right, you are ready to deploy the system!
+
+The deployment process for both emperor and ourbots is programmed in the `deploy.lua` and `deploy_fsm.lua` files. These scripts will navigate through a state machine that loads all components, configures them, connects them to other components, sets their (periodic) activities, ...
+If you want to adapt this process, you should adapt these files!
+These deploy scripts are initiliazid by running the `run.ops` script (`deployer run.ops`). This command should be fired at all devices (emperor and ourbots) at 'the same time'. In order to make this process more convenient, we wrote a Python script: `deploy.py`. Running `./deploy.py` will start the deployer at all systems. In fact it does a little bit more (automatically adapt some configure files when using multiple ourbots, write configuration files, ...). You should take a look at the code!
+
+The deploy scripts will set-up all components and bring you into the state machine controlled by the Emperor and Coordinator (respectively on emperor and ourbots). Once you are there, you select the *mode* (eg. VelocityControl, MotionPlanning, ...). You can toggle through the different modes by using the arrow-up and arrow-down buttons on the gamepad. Selecting the mode is done by pressing the A-button. Each mode implements its own sub-state-machine with typical states as *idle* (wait on user command), *init* (start reporter and io), *run* (do the mode-related stuff), *stop* (stop the mode-related stuff), *reset* (stop reporter and io). You can toggle between the states by using the A-button (going 'forward': start, restart) and B-button (going 'backward': stop).
+
+As you can see in the `deploy_fsm.lua` script (of both emperor as ourbot), you can program which output ports you want to *report*. This means that data on these ports will be logged (with a timestamp). This data is written in a file locally which is called `reports.nc`. Afterwards you can pull this file on your notebook and visualize the reported signals. This is simplified by another script we wrote `getreports.py`. See `./getreports.py --info` for more info!

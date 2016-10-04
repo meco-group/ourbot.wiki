@@ -23,7 +23,7 @@ This section describes the different steps required to install the necessary sof
 
     `rosdep update`
 
-    - Environment setup (Add ROS environment variables automatically to your bash session every time a new shell is launched)
+    - Environment setup (add ROS environment variables automatically to your bash session every time a new shell is launched)
 
     `echo "source /opt/ros/indigo/setup.bash" >> ~/.bashrc`
 
@@ -38,21 +38,22 @@ This section describes the different steps required to install the necessary sof
 
     `sudo apt-get install ros-indigo-orocos-toolchain ros­-indigo­-rtt­-ros­-integration ros­-indigo­-rfsm`
 
-    - Create symbolic link (see [this](http://www.orocos.org/forum/orocos/orocos-users/failure-deploy-helloworld-example-component-builders-manual) post)
+    - Create required symbolic link (see [this](http://www.orocos.org/forum/orocos/orocos-users/failure-deploy-helloworld-example-component-builders-manual) post)
 
     `sudo ln -s /opt/ros/indigo/bin /opt/ros/indigo/share/ocl/bin`
 
 * Install openCV
+
     `sudo apt-get install libopencv-dev libopencv-highgui-dev`
 
 * Install and configure NTP daemon
-    We use NTP in order to synchronize the system clocks of all robots and the notebook. This is required in order to merge global positions determined by the camera at the correct time in the Kalman filter.
+    We use NTP in order to synchronize the system clocks of all robots and the notebook. This is required in order to merge global positions determined by the camera and the notebook at the correct time in the Kalman filter running on the robots.
 
     - In order to use NTP, you will need to install the NTP daemon
 
         `sudo apt-get install ntp`
 
-    - Then you will need to adapt your `/etc/ntp.conf` file. It should look like this:
+    - Then you will need to adapt your `/etc/ntp.conf` file in order to use server from the Belgian pool. It should look like this:
 
     ```
     # /etc/ntp.conf, configuration for ntpd; see ntp.conf(5) for help
@@ -93,22 +94,22 @@ This section describes the different steps required to install the necessary sof
     restrict ::1
     ```
 
-* Others required for deploy/write scripts
+* Other required software used in the scripts for deploying
 
     `sudo pip install netcdf sshpass`
 
-## Odroid installation
+## odroid installation
 * First boot of the odroid
     - Make sure the eMMC module says 'click' when you attach it to the odroid board (this is not as easy as it sounds).
     - When connecting the power supply, the red power LED should light up and the blue LED should blink. Normally the fan starts rotating. It stops after a while (CPU temperature is ok).
-    - The odroid is configurated to receive an IP-address via DHCP. Connect your notebook and the odroid to a DHCP server (eg. simple router). Determine your notebook's IP and corresponding network address: `sudo ifconfig`. Find IP of the odroid in your network: `nmap -sP 192.168.0.0/24` (replace with your network address). Connect with the Odroid via ssh: `ssh odroid@192.168.0.100` (replace with Odroid's IP). The standard ssh password for Odroid is odroid.
-    - Open Odroid utility: `sudo odroid-utility.sh`
-        * Extend the root partition: The root partition is only 4.9GB with 313MB available (run `df -h`). In order to extend it to our full 32GB, select 'Resize your root partition'. After this you should reboot the Odroid.
-        * 'Change hostname': Changed it to *dave*/*kurt*/*krist*.
-* Set the network config file: we are configured the odroid's network interfaces as follows:
-    - `eth0`: receives ip via DHCP
-    - `wlan2`: receive ip via DHCP. This ip is fixed (based on the MAC of NIC)
-The wpa supplicant config file (`/etc/wpa_supplicant/wpa_supplicant.conf`) looks as follows:
+    - The odroid is configurated to receive an IP-address via DHCP. Connect your notebook and the odroid to a DHCP server (eg. simple router). Determine your notebook's IP and corresponding network address: `sudo ifconfig`. Find the IP of the odroid in your network: `nmap -sP 192.168.0.0/24` (replace with your network address). Connect with the odroid via ssh: `ssh odroid@192.168.0.100` (replace with odroid's IP). The standard ssh password for odroid is `odroid`.
+    - Open odroid utility: `sudo odroid-utility.sh`
+        * Extend the root partition: The root partition is only 4.9GB with 313MB available (run `df -h`). In order to extend it to our full 32GB, select 'Resize your root partition'. After this you should reboot the odroid.
+        * 'Change hostname': Changed it to *dave*/*kurt*/*krist*/...
+* Set the network config file: we have configured the odroid's network interfaces as follows:
+    - `eth0`: receives IP via DHCP
+    - `wlan2`: receive IP via DHCP.
+The WPA supplicant config file (`/etc/wpa_supplicant/wpa_supplicant.conf`) looks as follows:
 
     ```
     ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
@@ -154,7 +155,9 @@ The wpa supplicant config file (`/etc/wpa_supplicant/wpa_supplicant.conf`) looks
     wpa-psk ******
     ```
 
-    You should replace ****** by the password. Just ask us. If you want to provide the Odroid with a temporary internet connection (eg. in order to download software), connect the Odroid via ethernet cable to a PC. On the PC, configure the ethernet port to share its internet connection to devices connected to this port (in Ubuntu: go to network manager, and select 'Options' for Wired Connection. Go to tab 'IPv4 Settings' and select Method:'Shared to other computers'. Now, your PC will function as a NAT router with DHCP: the Odroid gets an IP address of the PC (+gateway = ethernet port of the PC) and can connect to the internet through the PC. Search the IP it retrieves via `nmap` and you can `ssh` into it and download the stuff you want.
+    As you can see, the odroids are configured to connect to two possible networks: *ourbot*, which is a network created by the router at our office. *RoboNet_24* is the wirelles network of the robot-lab that we can use. You should replace ****** by the proper password. Just ask us. The DHCP server of both networks is configured to give a fixed IP to a certain device (based on the MAC of NIC). An overview of these IP's is listed [here](network).
+
+    If you want to provide the odroid with a temporary internet connection (eg. in order to download software), connect the odroid via ethernet cable to a PC. On the PC, configure the ethernet port to share its internet connection to devices connected to this port (in Ubuntu: go to network manager, and select 'Options' for Wired Connection. Go to tab 'IPv4 Settings' and select Method:'Shared to other computers'. Now, your PC will function as a NAT router with DHCP: the odroid gets an IP address of the PC (+gateway = ethernet port of the PC) and can connect to the internet through the PC. Search the IP it retrieves via `nmap` and you can `ssh` into it and download the stuff you want. Note: this is of course not necessary when your wireless network provides internet access (as *RoboNet_24* does).
 
 
 * Install and configure ROS
@@ -197,6 +200,3 @@ The wpa supplicant config file (`/etc/wpa_supplicant/wpa_supplicant.conf`) looks
         `sudo /etc/init.d/udev restart`
 
     `sudo gpasswd --add ${USER} dialout`
-
-## Cloning and building the Orocos components
-The software framework both on the notebook and odroids is composed of different Orocos components. The source code of these components is available at the ourbot repository. However it is still necessary to manually create the orocos components. Afterwards you can clone the repository such that the source files are adapted.
