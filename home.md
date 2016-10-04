@@ -4,8 +4,8 @@ By the way, we gave our robots names: Dave, Kurt and Krist.
 
 The *guys* are Ruben, Maarten and Tim. If you have any questions, just visit us at our office 01.23, send us an e-mail or even better: post your question on our mailinglist: ourBot@ls.kuleuven.be .
 
-<p align="center">
-&emsp;&emsp;&emsp;<img src="figures/ourbot.jpg" align="middle" width="40%" alt="Ourbot"/>
+<p align="center"  style="padding: 20px;">
+<img src="figures/ourbot.jpg" align="middle" width="40%" alt="Ourbot"/>
 </p>
 
 <p align="center">
