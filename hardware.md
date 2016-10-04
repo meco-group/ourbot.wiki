@@ -2,9 +2,9 @@
 ## Overview
 The picture below gives an overview of the hardware components inside an ourbot.
 
-<center>
-<img src="figures/ourbot-inside.png" align="middle" width="60%" alt="Ourbot components"/>
-</center>
+<div align="center">
+<img src="figures/ourbot-inside.png" align="middle" width="40%" alt="Ourbot components"/>
+</div>
 
 * Odroid: This is the onboard computer, which performs the motion planning, pose control and estimation of the robot. A WiFi dongle is attached in order to communicate with it from a remote device.
 * Teensy: This is a micro-controller which implements the low-level velocity control of the four Mecanum wheels and interfaces the IMU's.

@@ -5,9 +5,9 @@ This page gives an overview of the different orocos components and how they are 
 ## Ourbot components
 The figure below gives an overview of the components running on the onboard odroid boards of the ourbots.
 
-<center>
-<img src="figures/ourbot-components.png" align="middle" width="60%" alt="Ourbot components"/>
-</center>
+<div align="center">
+<img src="figures/ourbot-components.png" align="middle" width="40%" alt="Ourbot components"/>
+</div>
 
 ### Deployer
 The Deployer component implements a state-machine which is responsible for the different steps during deployment. Basically it loads all other components, load configuration properties, configures the components, connects the components and sets the activities of the components. It is triggered when a state transition event occurs.
@@ -35,9 +35,9 @@ The Reporter is capable to log values which were put on output ports. You can ea
 ## Emperor components
 The emperor is the central device deploying and orchestrating all ourbots. It is commenly implemented on the user's laptop. The figure below gives an overview of its components.
 
-<center>
-<img src="figures/emperor-components.png" align="middle" width="60%" alt="Emperor components"/>
-</center>
+<div align="center">
+<img src="figures/emperor-components.png" align="middle" width="40%" alt="Emperor components"/>
+</div>
 
 ### Deployer
 The Deployer component implements a state-machine which is responsible for the different steps during deployment. Basically it loads all other components, load configuration properties, configures the components, connects the components and set the activities of the components. It is triggered when a state transition event occurs.
