@@ -8,6 +8,9 @@ The *guys* are Ruben, Maarten and Tim. If you have any questions, just visit us 
 <img src="figures/ourbot.jpg" align="middle" width="40%" alt="Ourbot"/>
 </p>
 
+
+![alt text](figures/ourbot.jpg)
+
 Pointers to start with are:
 - [Installation guide](installation)
 - [Building the software](building)
