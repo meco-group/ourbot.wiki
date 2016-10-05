@@ -151,6 +151,7 @@ The WPA supplicant config file (`/etc/wpa_supplicant/wpa_supplicant.conf`) looks
     wpa-psk ******
 
     iface wlan0 inet dhcp
+
     wpa-ssid odroid
     wpa-psk ******
     ```
