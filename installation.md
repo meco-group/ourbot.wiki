@@ -96,7 +96,8 @@ This section describes the different steps required to install the necessary sof
 
 * Other required software used in the scripts for deploying
 
-    `sudo pip install netcdf sshpass`
+    `sudo pip install netcdf`
+    `sudo apt-get install sshpass`
 
 ## odroid installation
 * First boot of the odroid
