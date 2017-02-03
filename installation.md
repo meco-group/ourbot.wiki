@@ -1,7 +1,8 @@
 # Installation guide
+This page describes how you can setup a notebook and the on-board odroids. If you are a student this information is probably not relevant for you as the on-board odroids are set up and a laptop is available where everything is installed on.
 
 ## Notebook installation
-This section describes the different steps required to install the necessary software in order to deploy the ourbots from your notebook. This guide only applies for systems running Ubuntu 14.04.
+This section describes the different steps required to install the necessary software in order to deploy the ourbots from a notebook. This guide only applies for systems running Ubuntu 14.04.
 * Install and configure ROS
     - Setup sources.list (in order to accept software from packages.ros.org)
 
@@ -45,6 +46,8 @@ This section describes the different steps required to install the necessary sof
 * Install openCV
 
     `sudo apt-get install libopencv-dev libopencv-highgui-dev`
+
+* Build and install zeromq and zyre (see [this](https://github.com/zyre) for instructions)
 
 * Install and configure NTP daemon
     We use NTP in order to synchronize the system clocks of all robots and the notebook. This is required in order to merge global positions determined by the camera and the notebook at the correct time in the Kalman filter running on the robots.
@@ -166,6 +169,7 @@ The WPA supplicant config file (`/etc/wpa_supplicant/wpa_supplicant.conf`) looks
 * Install and configure Orocos
 * Install and build CasADi from sources. Simply follow the steps stated [here](https://github.com/casadi/casadi/wiki/InstallationLinux).
 * Install and configure NTP daemon
+* Build and install zeromq and zyre
 * Install Canonical Scan Matcher library
 
     `sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'`
@@ -202,3 +206,59 @@ The WPA supplicant config file (`/etc/wpa_supplicant/wpa_supplicant.conf`) looks
         `sudo /etc/init.d/udev restart`
 
     `sudo gpasswd --add ${USER} dialout`
+
+## Account cloning
+We use different Linux users for different people working with the ourbots. These user accounts are cloned from a basic account. Here some instructions how this works.
+
+### Notebook cloning
+On the meco laptop the basic account is `ourbot`. As a preparation for the cloning, following commands are executed:
+```
+sudo groupadd rosuser
+sudo chgrp -R rosuser /home/ourbot/.ros
+sudo chmod -R 770 /home/ourbot/.ros
+sudo usermod -a -G rosuser ourbot meco
+```
+Cloning from the `ourbot` account is done by the `clone` script (located in the `home` directory):
+```
+#!/bin/bash
+useradd -mk ~ourbot $1
+sudo passwd $1
+sudo usermod -a -G dialout $1
+sudo usermod -a -G rosuser $1
+```
+Afterwards, run the `init_ros` script (located in the `home` directory) in the cloned account:
+```
+#!/bin/bash
+rm ~/ourbot/orocos/.rosinstall
+rosws init ~/ourbot/orocos /opt/ros/indigo
+source ~/ourbot/orocos/setup.bash
+rosws set ~/ourbot/orocos/ourbot
+```
+
+### Odroid cloning
+On the odroids the basic account is `odroid`. As a preparation for the cloning, following commands are executed:
+```
+sudo groupadd rosuser
+sudo chgrp -R rosuser /home/odroid/.ros
+sudo chmod -R 770 /home/odroid/.ros
+sudo usermod -a -G rosuser odroid
+sudo dpkg-reconfigure dash #select 'no' when you're asked
+```
+And in '/home/odroid/.bashrc' the line `source ~/orocos/setup.bash` is replaced by `source $PWD/orocos/setup.bash`.
+
+Cloning from the `odroid` account is done by the `clone` script (located in the `home` directory):
+```
+#!/bin/bash
+useradd -mk ~odroid $1
+sudo passwd $1
+sudo usermod -a -G dialout $1
+sudo usermod -a -G rosuser $1
+```
+Afterwards, run the `init_ros` script (located in the `home` directory) in the cloned account:
+```
+#!/bin/bash
+rm $PWD/orocos/.rosinstall
+rosws init $PWD/orocos /opt/ros/indigo
+source $PWD/orocos/setup.bash
+rosws set $PWD/orocos/ourbot
+```

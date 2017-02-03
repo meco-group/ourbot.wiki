@@ -5,13 +5,15 @@ The software framework both on the notebook and odroids is composed of different
 
 * Mimic the basic directory structure of the repository on your system, i.e. create a folder `ourbot` with inside a folder `orocos` and in there `emperor` and `ourbot`. In the next steps, we assume the `ourbot` directory is located in your home folder.
 * Use the `orocos` subfolder as your ROS workspace: `rosws init ~/ourbot/orocos ​/opt/ros/indigo`. If this does not work, `cd /opt/ros/indigo` and `rosws init ~/ourbot/orocos`.
+* Set the ROS workspace:
+    - `rosws set ~/ourbot/orocos/ourbot`
+    - `rosws set ~/ourbot/orocos/emperor`
 * Add update command of ROS environment to `.bashrc`: `echo "source ~/ourbot/orocos/setup.bash" >> ~/.bashrc`
 
 * Create all components. For all subdirectories in the repository of `ourbot` and `emperor` which contains a `src` subdirectory, you should follow the next steps (we use the example of the `Controller` component):
     - navigate to the parent folder: `cd ~/ourbot/orocos/ourbot/`
     - create the component: `rosrun ocl orocreate-pkg Controller`
     - remove the source files: `rm ~/ourbot/orocos/ourbot/Controller/src/*`
-    - add the component to the ROS workspace: `rosws set ~/ourbot/orocos/ourbot/Controller`
     - update your ROS workspace: `source ~/.bashrc`
     - now, this component should be added to your `$ROS_PACKAGE_PATH`.
 * Configure `git` for this project:
