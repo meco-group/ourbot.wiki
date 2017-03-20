@@ -44,8 +44,12 @@ This section describes the different steps required to install the necessary sof
     `sudo ln -s /opt/ros/indigo/bin /opt/ros/indigo/share/ocl/bin`
 
 * Install openCV
-
-    `sudo apt-get install libopencv-dev libopencv-highgui-dev`
+    - Older version: `sudo apt-get install libopencv-dev libopencv-highgui-dev`
+    - OpenCV 3.2:
+        * Download source from [here](https://github.com/opencv/opencv/releases).
+        * `mkdir build` and `cd build`
+        * `cmake -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr/local ..`
+        * `make` and `sudo make install`
 
 * Build and install zeromq and zyre (see [this](https://github.com/zyre) for instructions)
 
