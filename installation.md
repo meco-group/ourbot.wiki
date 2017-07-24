@@ -100,6 +100,7 @@ This section describes the different steps required to install the necessary sof
     restrict 127.0.0.1
     restrict ::1
     ```
+    - Debugging is done with `ntpq -pn`
 
 * Other required software used in the scripts for deploying
 
