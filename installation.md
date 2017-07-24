@@ -45,7 +45,7 @@ This section describes the different steps required to install the necessary sof
 
 * Install openCV
     - Older version: `sudo apt-get install libopencv-dev libopencv-highgui-dev`
-    - OpenCV 3.2:
+    - OpenCV 3.2 (master/develop branch use this version):
         * Download source from [here](https://github.com/opencv/opencv/releases).
         * `mkdir build` and `cd build`
         * `cmake -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr/local ..`
