@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="48mm"
+   height="25mm"
+   viewBox="0 0 170.07874 88.582677"
+   id="svg4189"
+   version="1.1"
+   inkscape:version="0.91 r"
+   sodipodi:docname="motor_driver_mount.svg">
+  <defs
+     id="defs4191" />
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="0.35"
+     inkscape:cx="-156.42857"
+     inkscape:cy="520"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     inkscape:window-width="1855"
+     inkscape:window-height="1056"
+     inkscape:window-x="65"
+     inkscape:window-y="24"
+     inkscape:window-maximized="1" />
+  <metadata
+     id="metadata4194">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(0,-963.77953)">
+    <g
+       id="g3803"
+       transform="matrix(1.0000124,0,0,1,-5.4396858,9.3571416)">
+      <g
+         transform="translate(8.9285714,-12.857143)"
+         id="g3781">
+        <path
+           id="rect2985"
+           transform="translate(-8.9285714,905.77053)"
+           d="m 9,65.375 0,81.15625 38.46875,0 0,-24.6875 84.90625,0 0,24.6875 38.46875,0 0,-81.15625 L 9,65.375 Z"
+           style="fill:none;stroke:#ff0000;stroke-width:0.03423807;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+           inkscape:connector-curvature="0" />
+        <circle
+           r="10.535714"
+           cy="99.270248"
+           cx="50.892857"
+           style="fill:none;stroke:#ff0000;stroke-width:0.035;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+           id="path3759"
+           transform="matrix(0.49890769,0,0,0.49856822,-16.386949,993.86891)" />
+        <circle
+           r="10.535714"
+           cy="99.270248"
+           cx="50.892857"
+           style="fill:none;stroke:#ff0000;stroke-width:0.035;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+           id="path3759-0"
+           transform="matrix(0.49890769,0,0,0.49856822,127.61305,993.86891)" />
+      </g>
+    </g>
+  </g>
+</svg>
