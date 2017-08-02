@@ -47,3 +47,24 @@ Battery plate | [(dft)](doc/cad/batteryplate.dft) | [(pdf)](doc/cad/batteryplate
 Battery holder | [(dft)](doc/cad/batteryhook.dft) | [(pdf)](doc/cad/batteryhook.pdf)
 
 The drawing of the templates attached to the robots can be downloaded [here](doc/markers/ourbot_markers.svg).
+
+## Electrical drawings and wiring
+This table gives an overview of the pcbs and spacers.
+
+Part | gerber | pdf | spacer
+-----|-----|-----|-----
+Power board | [(gerber)](missing) | [(pdf)](doc/electronics/powerboard.pdf) | none
+Teensy board | [(gerber)](missing) | [(pdf)](doc/electronics/teensy_breakout_board.pdf) | [(spacer)](doc/svg/teensy_spacer.svg)
+Motor driver | - | - | [(spacer)](doc/svg/motor_driver_mount.svg)
+Wifi antenna | - | - | [(spacer)](doc/svg/wifi_mount.svg)
+
+The wiring of different components to the teensy microcontroller is as follows:
+
+Motor | ID | EncA | EncB | In1 | In2 |  Current |
+-----|-----|-----|-----|-----|-----|-----|-----
+Front Left | 0 | 17 | 16 | 21 | 20 | A18
+Front Right | 1 | 8 | 7 | 5 | 6 | A16
+Rear Left | 2 | 19 | 18 | 23 | 22 | A17
+Rear Right | 3 | 1 | 0 | 3 | 4 | A15
+
+This information is also found in ourbot_hal.cpp.
