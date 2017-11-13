@@ -169,6 +169,7 @@ The WPA supplicant config file (`/etc/wpa_supplicant/wpa_supplicant.conf`) looks
 
     If you want to provide the odroid with a temporary internet connection (eg. in order to download software), connect the odroid via ethernet cable to a PC. On the PC, configure the ethernet port to share its internet connection to devices connected to this port (in Ubuntu: go to network manager, and select 'Options' for Wired Connection. Go to tab 'IPv4 Settings' and select Method:'Shared to other computers'. Now, your PC will function as a NAT router with DHCP: the odroid gets an IP address of the PC (+gateway = ethernet port of the PC) and can connect to the internet through the PC. Search the IP it retrieves via `nmap` and you can `ssh` into it and download the stuff you want. Note: this is of course not necessary when your wireless network provides internet access (as *RoboNet_24* does).
 
+    If you want to change the WiFi dongle, you better clear the `udev` rules. These link a new dongle to a new `wlanx` interface. As the network interface file works with `wlan0`, we should make sure that our new dongle will get this interface. Therefore open the file `/etc/udev/rules.d/70-persistend-net.rules` and remove the related entries.
 
 * Install and configure ROS
 * Install and configure Orocos
