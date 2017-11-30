@@ -46,7 +46,16 @@ Motor hub | [(dft)](doc/cad/motorhub.dft) | [(pdf)](doc/cad/motorhub.pdf)
 Battery plate | [(dft)](doc/cad/batteryplate.dft) | [(pdf)](doc/cad/batteryplate.pdf)
 Battery holder | [(dft)](doc/cad/batteryhook.dft) | [(pdf)](doc/cad/batteryhook.pdf)
 
-The drawing of the templates attached to the robots can be downloaded [here](doc/markers/ourbot_markers.svg).
+Part | svg
+-----|-----
+Wifi mount | [(svg)](doc/svg/wifi_mount.svg)
+Teensy spacer | [(svg)](doc/svg/teensy_spacer.svg)
+Motor driver spacer | [(svg)](doc/svg/motor_driver_mount.svg)
+Camera mount | [(svg)](doc/svg/camera_mount.svg)
+Markers | [(svg)](doc/svg/ourbot_markers.svg)
+Basket | [(svg)](doc/svg/basket.svg)
+
+A clean svg of the markers is found [here](doc/markers/marker.svg).
 
 ## Electrical drawings and wiring
 This table gives an overview of the pcbs and spacers.
