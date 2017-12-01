@@ -21,18 +21,14 @@ The coordinator's task is twofold. First it implements a state-machine which all
 When an ourbot doesn't get a motion task, the gamepad can be used to steer its velocity.
 
 The coordinator's second task consists of updating the IO container, Reference, Estimator, Controller, Communicator and Reporter component in a periodic manner. These components are running in the same thread of the Coordinator which act as kind of orchestrator triggering them on the right moment. The coordinator runs periodically with an update rate of 100 Hz.
-#### Reference
+### Reference
 The Reference component is responsible for sampling trajectories passed by the Motion Planning component. Each control period it provides one sample to the controller. 
-#### Estimator
+### Estimator
 This component implements an estimator that gives an estimate of the robot's absolute pose (and maybe other state variables) based on the evaluation of an internal model and on measurements which are provided by the IO container and camera data.
-#### Controller
+### Controller
 This components implements a controller which track the reference provided by the Reference component based on the estimate retrieved from the Estimator component.
-#### Communicator
+### Communicator
 The Communicator component makes communication possible with other ourbots and/or the emperor. It is capable to connect with ports of internal components and connect them using zeromq/zyre messages. The Coordinator and Deployer are connected to the Communicator in order to send/retrieve failure messages to/from other devices.
-### Motion Planning
-The motion planning component implements algorithms to retrieve (optimal) trajectories for the robot in order to reach a certain target position. It uses C++ libraries wich are exported from [omg-tools](https://github.com/meco-group/omg-tools). Both single-vehicle and distributed multi-vehicle motion planning algorithms are possible to execute. The Motion Planning component is triggered periodically at a rate of 2 Hz.
-### Reporter
-The Reporter is capable to log values which were put on output ports. You can easily add ports to the Reporter. Afterwords a `.nc`-file can be read out and interpreted. The Python script `getreports.py` can help you with this. The Reporter is triggered by the Coordinator in order to take snapshots with a rate of 10 Hz.
 ### IO container
 This component act as a container which takes care of several IO related components. It takes over the port interface of each of its embedded components and configures, starts, updates and stops the components when invoked with the related command. Currently 3 components can be embedded in the IO container: TeensyBridge, EagleBridge and RPLidar.
 #### TeensyBridge
@@ -41,6 +37,10 @@ This component forms the interface to the Teensy, the low-level microcontroller 
 This component interfaces with the `eagles`. These are the camera modules that are detecting the robots and obstacles in the environment. The EagleBridge receives messages from the `eagles` and buffers all incoming information.
 #### RPLidar
 This component is responsible for interfacing the Lidar. It provides the measured distances and their corresponding measure angle.
+### Reporter
+The Reporter is capable to log values which were put on output ports. You can easily add ports to the Reporter. Afterwords a `.nc`-file can be read out and interpreted. The Python script `getreports.py` can help you with this. The Reporter is triggered by the Coordinator in order to take snapshots with a rate of 10 Hz.
+### Motion Planning
+The motion planning component implements algorithms to retrieve (optimal) trajectories for the robot in order to reach a certain target position. It uses C++ libraries wich are exported from [omg-tools](https://github.com/meco-group/omg-tools). Both single-vehicle and distributed multi-vehicle motion planning algorithms are possible to execute. The Motion Planning component is triggered periodically at a rate of 2 Hz.
 ## Emperor components
 The emperor is the central device deploying and orchestrating all ourbots. It is commonly implemented on the user's laptop. The figure below gives an overview of its components.
 
