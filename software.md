@@ -18,6 +18,7 @@ The coordinator's task is twofold. First it implements a state-machine which all
 * motionplanning with a second ourbots acting as dynamic obstacle
 * formation motionplanning for 2 or 3 ourbots
 * flexonomy: implementing the integration with the coordination software used in the flexonomy demo.
+
 When an ourbot doesn't get a motion task, the gamepad can be used to steer its velocity.
 
 The coordinator's second task consists of updating the IO container, Reference, Estimator, Controller, Communicator and Reporter component in a periodic manner. These components are running in the same thread of the Coordinator which act as kind of orchestrator triggering them on the right moment. The coordinator runs periodically with an update rate of 100 Hz.
