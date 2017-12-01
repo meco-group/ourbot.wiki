@@ -1,14 +1,16 @@
 # Building the software
 
-## Cloning and building the Orocos components on the Notebook
-The software framework both on the notebook and odroids is composed of different Orocos components. The source code of these components is available at the ourbot repository. However it is still necessary to manually create the orocos components. Afterwards you can clone the repository such that the source files are adapted. This approach is a bit inconvenient and we are very sorry for that. Hopefully you get there by following these steps:
+## Cloning and building the Orocos components on the Laptop
+The software framework both on the laptop and odroids is composed of different Orocos components. The source code of these components is available at the ourbot repository. However it is still necessary to manually create the orocos components. Afterwards you can clone the repository such that the source files are adapted. This approach is a bit inconvenient and we are very sorry for that. Hopefully you get there by following these steps:
 
 * Mimic the basic directory structure of the repository on your system, i.e. create a folder `ourbot` with inside a folder `orocos` and in there `emperor` and `ourbot`. In the next steps, we assume the `ourbot` directory is located in your home folder.
 * Use the `orocos` subfolder as your ROS workspace: `rosws init ~/ourbot/orocos ​/opt/ros/indigo`. If this does not work, `cd /opt/ros/indigo` and `rosws init ~/ourbot/orocos`.
 * Set the ROS workspace:
     - `rosws set ~/ourbot/orocos/ourbot`
     - `rosws set ~/ourbot/orocos/emperor`
-* Add update command of ROS environment to `.bashrc`: `echo "source ~/ourbot/orocos/setup.bash" >> ~/.bashrc`
+* Add update command of ROS environment to `.bashrc`: 
+
+`echo "source ~/ourbot/orocos/setup.bash" >> ~/.bashrc`
 
 * Create all components. For all subdirectories in the repository of `ourbot` and `emperor` which contains a `src` subdirectory, you should follow the next steps (we use the example of the `Controller` component):
     - navigate to the parent folder: `cd ~/ourbot/orocos/ourbot/`
