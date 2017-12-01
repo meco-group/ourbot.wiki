@@ -168,9 +168,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="0.55996557"
-     inkscape:cx="111.15921"
-     inkscape:cy="169.12686"
+     inkscape:zoom="2.5339591"
+     inkscape:cx="392.15324"
+     inkscape:cy="108.81196"
      inkscape:document-units="mm"
      inkscape:current-layer="layer1"
      showgrid="false"
@@ -203,21 +203,6 @@
      inkscape:groupmode="layer"
      id="layer1"
      transform="translate(-315.69034,-803.875)">
-    <g
-       transform="translate(280.38353,376.63501)"
-       style="fill:#ffa000;fill-opacity:1;stroke:#ffff00;stroke-width:0;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"
-       id="g8643">
-      <path
-         inkscape:connector-curvature="0"
-         id="path8645"
-         d="m 444.48842,434.31999 c -4.95758,0.12116 -8.96147,4.26584 -8.83643,9.38221 0.12504,5.11638 4.32141,9.06083 9.27899,8.93967 l -0.0148,-1.16836 c -4.52055,0.11048 -8.19875,-3.44499 -8.30535,-7.80671 -0.1066,-4.36172 3.38649,-8.08568 7.90705,-8.19616 4.52055,-0.11048 8.184,3.44499 8.2906,7.80671 0.0251,1.02592 -0.1477,2.06177 -0.51632,3.02709 l 0.88512,0.47796 c 0.4284,-1.12187 0.63433,-2.33284 0.60483,-3.54045 -0.12504,-5.11638 -4.33616,-9.04312 -9.29373,-8.92196 z"
-         style="font-size:medium;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-indent:0;text-align:start;text-decoration:none;line-height:normal;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;block-progression:tb;writing-mode:lr-tb;text-anchor:start;baseline-shift:baseline;color:#000000;fill:#ffa000;fill-opacity:1;stroke:#ffff00;stroke-width:0;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;marker:none;visibility:visible;display:inline;overflow:visible;enable-background:accumulate;font-family:Sans;-inkscape-font-specification:Sans" />
-      <path
-         inkscape:connector-curvature="0"
-         id="path8647"
-         d="m 451.79826,448.98224 -0.36568,-4.63292 3.52868,1.94033 -3.163,2.69259 z"
-         style="fill:#ffa000;fill-opacity:1;fill-rule:evenodd;stroke:#ffff00;stroke-width:0;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
-    </g>
     <g
        id="g13006"
        style="fill:#ff0000;fill-opacity:1;stroke:#ffff00;stroke-width:0;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"
@@ -476,5 +461,19 @@
        id="path6257"
        d="m 747.19493,969.60507 21.9148,0"
        style="fill:none;stroke:#000000;stroke-width:1.77165341;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;marker-start:url(#Arrow2Mstart);marker-end:url(#Arrow2Mend)" />
+    <g
+       id="g3061"
+       transform="translate(-7.1035085,-18.54805)">
+      <path
+         style="font-size:medium;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-indent:0;text-align:start;text-decoration:none;line-height:normal;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;block-progression:tb;writing-mode:lr-tb;text-anchor:start;baseline-shift:baseline;color:#000000;fill:#00ff00;fill-opacity:1;stroke:#00ff00;stroke-width:0;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;marker:none;visibility:visible;display:inline;overflow:visible;enable-background:accumulate;font-family:Sans;-inkscape-font-specification:Sans"
+         d="m 730.03417,833.11386 c -4.95758,0.1212 -8.96147,4.2659 -8.83643,9.3823 0.12504,5.1163 4.32141,9.0608 9.27899,8.9396 l -0.0148,-1.1683 c -4.52055,0.1104 -8.19875,-3.445 -8.30535,-7.8067 -0.1066,-4.3618 3.38649,-8.0857 7.90705,-8.1962 4.52055,-0.1105 8.184,3.445 8.2906,7.8067 0.0251,1.0259 -0.1477,2.0618 -0.51632,3.0271 l 0.88512,0.478 c 0.4284,-1.1219 0.63433,-2.3329 0.60483,-3.5405 -0.12504,-5.1164 -4.33616,-9.0431 -9.29373,-8.922 z"
+         id="path8430-7"
+         inkscape:connector-curvature="0" />
+      <path
+         style="fill:#00ff00;fill-opacity:1;fill-rule:evenodd;stroke:#00ff00;stroke-width:0;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"
+         d="m 737.34401,847.77616 -0.36568,-4.6329 3.52868,1.9403 -3.163,2.6926 z"
+         id="path8635-4"
+         inkscape:connector-curvature="0" />
+    </g>
   </g>
 </svg>
