@@ -11,14 +11,6 @@ The figure below gives an overview of the components running on the onboard odro
 
 ### Deployer
 The Deployer component implements a state-machine which is responsible for the different steps during deployment. Basically it loads all other components, load configuration properties, configures the components, connects the components and sets the activities of the components. It is triggered when a state transition event occurs.
-### IO container
-This component act as a container which takes care of several IO related components. It takes over the port interface of each of its embedded components and configures, starts, updates and stops the components when invoked with the related command. Currently 3 components can be embedded in the IO container: TeensyBridge, EagleBridge and RPLidar.
-#### TeensyBridge
-This component forms the interface to the Teensy, the low-level microcontroller which interfaces the motors, encoders and IMU's. The component itself is responsible for reading out encoder and IMU measurements and to provide velocity setpoints for the motors. Also controller parameters for the low-level velocity controller implemented on the Teensy can be passed by the TeensyBridge.
-#### EagleBridge
-This component interfaces with the `eagles`. These are the camera modules that are detecting the robots and obstacles in the environment. The EagleBridge receives messages from the `eagles` and buffers all incoming information.
-#### RPLidar
-This component is responsible for interfacing the Lidar. It provides the measured distances and their corresponding measure angle.
 ### Coordinator
 The coordinator's task is twofold. First it implements a state-machine which allows to perform tasks in a sequential manner. Currently following sub-state-machines are implemented: 
 * offline trajectory following
@@ -41,7 +33,14 @@ The Communicator component makes communication possible with other ourbots and/o
 The motion planning component implements algorithms to retrieve (optimal) trajectories for the robot in order to reach a certain target position. It uses C++ libraries wich are exported from [omg-tools](https://github.com/meco-group/omg-tools). Both single-vehicle and distributed multi-vehicle motion planning algorithms are possible to execute. The Motion Planning component is triggered periodically at a rate of 2 Hz.
 ### Reporter
 The Reporter is capable to log values which were put on output ports. You can easily add ports to the Reporter. Afterwords a `.nc`-file can be read out and interpreted. The Python script `getreports.py` can help you with this. The Reporter is triggered by the Coordinator in order to take snapshots with a rate of 10 Hz.
-
+### IO container
+This component act as a container which takes care of several IO related components. It takes over the port interface of each of its embedded components and configures, starts, updates and stops the components when invoked with the related command. Currently 3 components can be embedded in the IO container: TeensyBridge, EagleBridge and RPLidar.
+#### TeensyBridge
+This component forms the interface to the Teensy, the low-level microcontroller which interfaces the motors, encoders and IMU's. The component itself is responsible for reading out encoder and IMU measurements and to provide velocity setpoints for the motors. Also controller parameters for the low-level velocity controller implemented on the Teensy can be passed by the TeensyBridge.
+#### EagleBridge
+This component interfaces with the `eagles`. These are the camera modules that are detecting the robots and obstacles in the environment. The EagleBridge receives messages from the `eagles` and buffers all incoming information.
+#### RPLidar
+This component is responsible for interfacing the Lidar. It provides the measured distances and their corresponding measure angle.
 ## Emperor components
 The emperor is the central device deploying and orchestrating all ourbots. It is commonly implemented on the user's laptop. The figure below gives an overview of its components.
 
