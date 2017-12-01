@@ -7,7 +7,7 @@ The picture below gives an overview of the hardware components inside an ourbot.
 </div>
 
 * Odroid: This is the onboard computer, which performs the motion planning, pose control and estimation of the robot. A WiFi dongle is attached in order to communicate with it from a remote device.
-* Teensy: This is a micro-controller which implements the low-level velocity control of the four Mecanum wheels and interfaces the IMU's.
+* Teensy: This is a micro-controller which implements the low-level velocity control of the four DC motors and interfaces the encoders and IMU's.
 * IMU (Inertial Measurement Unit): This device has onboard accelerometers, gyroscopes and a compass. Two IMU's are attached on the ourbot in order to acquire an accurate state estimation.
 * Motor controller: This device contains H-bridges which steer the DC motors. One motor controller can steer two motors.
 * DC motors: Each Mecanum wheel is directly connected to a DC motor.
@@ -32,7 +32,7 @@ Component | Unit price (eur)
 [LIPO voltage checker](http://hobbyking.com/hobbyking/store/__45007__HobbyKing_8482_Lipoly_Low_Voltage_Alarm_2s_6s_EU_Warehouse_.html) | 2.70
 [Camera See3Cam CU 40](https://www.e-consystems.com/OV4682-RGB-IR-USB3-camera.asp) | 140
 ## Mechanical drawings
-This table gives an overview of al CAD drawings that build up the ourbot's frame.
+This table gives an overview of al CAD drawings of the ourbot's frame parts.
 
 Part | dft | pdf
 -----|-----|-----
@@ -45,6 +45,8 @@ Motor holder 4 | [(dft)](doc/cad/u_profile_regular_2.dft) | [(pdf)](doc/cad/u_pr
 Motor hub | [(dft)](doc/cad/motorhub.dft) | [(pdf)](doc/cad/motorhub.pdf)
 Battery plate | [(dft)](doc/cad/batteryplate.dft) | [(pdf)](doc/cad/batteryplate.pdf)
 Battery holder | [(dft)](doc/cad/batteryhook.dft) | [(pdf)](doc/cad/batteryhook.pdf)
+
+This table gives an overview of `svg` files that are ready for use on a laser cutter.
 
 Part | svg
 -----|-----
